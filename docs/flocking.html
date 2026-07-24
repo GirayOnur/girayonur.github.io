@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Flocking That Survives Failure · IROS 2023">
 <meta property="og:description" content="A quadcopter swarm that kept flocking safely even when nearly half the robots failed mid-flight, fully onboard, zero communication.">
-<meta property="og:image" content="https://girayonur.github.io/assets/img/conf-photo-swarm.jpg">
+<meta property="og:image" content="https://girayonur.github.io/assets/img/conf-photo-hardware.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,14 +56,14 @@
       </div>
       <div class="eyebrow">Research · Fault-Tolerant Swarms</div>
       <h1>Flocking That Survives Failure</h1>
-      <p class="lede">Real swarms break. Batteries die, motors seize, sensors glitch. For this project I extended my predictive flocking model so the rest of the swarm barely notices: it senses a broken teammate the same way it senses an obstacle, and quietly routes around it. No radio, no ground station, no re-planning by hand.</p>
+      <p class="lede">Real swarms break. Batteries die, motors seize, sensors glitch. For this project we extended the predictive flocking model so the rest of the swarm barely notices: it senses a broken teammate the same way it senses an obstacle, and quietly routes around it. No radio, no ground station, no re-planning by hand.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">Read the paper ↗</a>
         <a class="btn btn-ghost" href="#demo">Watch the demo ↓</a>
       </div>
     </div>
     <div class="hero-media">
-      <img src="assets/img/conf-photo-swarm.jpg" alt="Five quadcopters with glowing blue lights flying low among tall fabric obstacle columns in the indoor test arena.">
+      <img src="assets/img/conf-photo-hardware.jpg" alt="A Tello quadcopter fitted with a Raspberry Pi Zero 2W and a ring of time-of-flight sensors, with quadcopters flying among obstacles in the background.">
     </div>
   </div>
 </header>
@@ -83,7 +83,7 @@
     <div class="eyebrow">The challenge</div>
     <h2>A swarm is only as useful as its worst day</h2>
     <p class="drop">Most flocking demos run on hardware that behaves: robots that don't fail, sensors that don't drop out, connections that stay up. Deploy the same swarm somewhere it's actually needed, a disaster site, a warehouse, a search-and-rescue mission, and something will eventually break mid-flight. If the rest of the swarm treats a dead robot as just another moving neighbor, paths get blocked, the flock fractures into confused subgroups, or worse, robots collide with it.</p>
-    <p>This project asked whether my predictive flocking model could be taught to notice the difference between a neighbor that's merely slow and one that's stopped for good, and to react appropriately, using only a short-range onboard sensor, with no communication to confirm what actually happened.</p>
+    <p>This project asked whether the predictive flocking model could be taught to notice the difference between a neighbor that's merely slow and one that's stopped for good, and to react appropriately, using only a short-range onboard sensor, with no communication to confirm what actually happened.</p>
   </div>
 </section>
 
@@ -174,21 +174,12 @@
         <a class="btn btn-line" href="thesis.html">← Back to: Teaching a Swarm to Think Ahead</a>
       </div>
       <div>
-        <p class="small" style="margin-bottom:6px;"><b>Cite this work</b></p>
-        <pre style="background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; font-size:12.5px; overflow-x:auto; line-height:1.55;">@inproceedings{onur2023onboard,
-  author    = {Önür, Giray and Şahin, Mehmet and
-               Keyvan, Erhan Ege and Turgut, Ali Emre
-               and Şahin, Erol},
-  title     = {Onboard Predictive Flocking of Quadcopter
-               Swarm in the Presence of Obstacles and
-               Faulty Robots},
-  booktitle = {2023 IEEE/RSJ International Conference on
-               Intelligent Robots and Systems (IROS)},
-  pages     = {8869--8874},
-  year      = {2023},
-  doi       = {10.1109/IROS55552.2023.10341354}
-}</pre>
-        <p class="small" style="margin-top:12px;">Links: <a href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">IEEE Xplore ↗</a> · <a href="https://scholar.google.com/scholar?q=%22Giray+Onur%22+flocking+swarm" target="_blank" rel="noopener">Google Scholar ↗</a> · <a href="https://gitlab.com/predictive-flocking/predictive_flocking_in_the_presence_of_faulty_robots.git" target="_blank" rel="noopener">simulation code (GitLab) ↗</a></p>
+        <p class="small" style="margin-bottom:10px;"><b>Read more</b></p>
+        <div class="chip-row">
+          <a class="btn btn-line btn-sm" href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">IEEE Xplore ↗</a>
+          <a class="btn btn-line btn-sm" href="https://scholar.google.com/scholar?q=%22Giray+Onur%22+flocking+swarm" target="_blank" rel="noopener">Google Scholar ↗</a>
+          <a class="btn btn-line btn-sm" href="https://gitlab.com/predictive-flocking/predictive_flocking_in_the_presence_of_faulty_robots.git" target="_blank" rel="noopener">Simulation code (GitLab) ↗</a>
+        </div>
       </div>
     </div>
   </div>

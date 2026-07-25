@@ -1,204 +1,186 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flocking That Survives Failure · IROS 2023 · Giray Önür</title>
-<meta name="description" content="IEEE/RSJ IROS 2023: a decentralized predictive flocking model that keeps a quadcopter swarm flying safely even when up to 40% of robots fail mid-flight, validated on 5 fully autonomous, onboard-sensing quadcopters.">
-<link rel="canonical" href="https://girayonur.github.io/flocking.html">
-
-<link rel="icon" href="assets/img/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-
-<meta property="og:type" content="article">
-<meta property="og:title" content="Flocking That Survives Failure · IROS 2023">
-<meta property="og:description" content="A quadcopter swarm that kept flocking safely even when nearly half the robots failed mid-flight, fully onboard, zero communication.">
-<meta property="og:image" content="https://girayonur.github.io/assets/img/conf-photo-hardware.jpg">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fault-Tolerant Onboard Flocking | Giray Önür</title>
+  <meta name="description" content="IROS 2023 project on decentralized quadcopter flocking with onboard sensing and computation, including experiments with immobilized robots.">
+  <link rel="canonical" href="https://girayonur.github.io/flocking.html">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fault-Tolerant Onboard Flocking">
+  <meta property="og:description" content="Five real quadcopters flocking with onboard sensing and computation, no robot communication, and 40% failure tested.">
+  <meta property="og:image" content="https://girayonur.github.io/assets/img/conf-photo-failure.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-
-<nav class="site-nav">
-  <div class="container">
-    <a class="brand" href="index.html">
-      <img class="mark" src="assets/img/icon-192.png" alt="">
-      Giray Önür
-    </a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <div class="nav-links">
-      <a href="index.html" data-page="index.html">Home</a>
-      <a href="thesis.html" data-page="thesis.html">Predictive Flocking</a>
-      <a href="flocking.html" data-page="flocking.html">Fault-Tolerant Swarms</a>
-      <a href="index.html#contact" data-page="">Contact</a>
-      <a class="nav-gh" href="https://github.com/GirayOnur" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        GitHub
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/icon-192.png" alt="">
+        Giray Önür
       </a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <a class="back-link" href="index.html">← Back to home</a>
-      <div class="hero-badges">
-        <span class="hero-badge">IEEE/RSJ IROS 2023 · Detroit, USA</span>
-        <span class="hero-badge">5 autonomous quadcopters</span>
-      </div>
-      <div class="eyebrow">Research · Fault-Tolerant Swarms</div>
-      <h1>Flocking That Survives Failure</h1>
-      <p class="lede">Real swarms break. Batteries die, motors seize, sensors glitch. For this project we extended the predictive flocking model so the rest of the swarm barely notices: it senses a broken teammate the same way it senses an obstacle, and quietly routes around it. No radio, no ground station, no re-planning by hand.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">Read the paper ↗</a>
-        <a class="btn btn-ghost" href="#demo">Watch the demo ↓</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <div class="nav-links">
+        <a href="index.html" data-page="index.html">Home</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#profile">Profile</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-social" href="https://www.linkedin.com/in/giray-onur-531851129/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <div class="hero-media">
-      <img src="assets/img/conf-photo-hardware.jpg" alt="A Tello quadcopter fitted with a Raspberry Pi Zero 2W and a ring of time-of-flight sensors, with quadcopters flying among obstacles in the background.">
-    </div>
-  </div>
-</header>
+  </nav>
 
-<section class="section-tight">
-  <div class="container">
-    <div class="result-grid reveal">
-      <div class="result-card"><div class="big">40% failure</div><div class="desc">of the swarm could fail mid-flight and the rest still finished the mission</div></div>
-      <div class="result-card"><div class="big">0 collisions</div><div class="desc">recorded in any simulation or flight test, faulty robots included</div></div>
-      <div class="result-card"><div class="big">5 quadcopters</div><div class="desc">flying fully autonomously, no ground station, no radio link between them</div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container prose reveal">
-    <div class="eyebrow">The challenge</div>
-    <h2>A swarm is only as useful as its worst day</h2>
-    <p class="drop">Most flocking demos run on hardware that behaves: robots that don't fail, sensors that don't drop out, connections that stay up. Deploy the same swarm somewhere it's actually needed, a disaster site, a warehouse, a search-and-rescue mission, and something will eventually break mid-flight. If the rest of the swarm treats a dead robot as just another moving neighbor, paths get blocked, the flock fractures into confused subgroups, or worse, robots collide with it.</p>
-    <p>This project asked whether the predictive flocking model could be taught to notice the difference between a neighbor that's merely slow and one that's stopped for good, and to react appropriately, using only a short-range onboard sensor, with no communication to confirm what actually happened.</p>
-  </div>
-</section>
-
-<section style="background:var(--paper-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-  <div class="container">
-    <div class="two-col reveal">
-      <div class="prose">
-        <div class="eyebrow">How it works</div>
-        <h2>Treat a stalled teammate like a moving obstacle</h2>
-        <p>Each robot tracked its neighbors using a ring of twelve time-of-flight sensors and an Extended Kalman Filter that turned noisy, discrete range-and-bearing pings into a smooth estimate of where a neighbor was and how fast it was moving. No explicit messages exchanged.</p>
-        <p>The key addition was a <b>normalized speed term</b>: as a tracked neighbor's estimated speed dropped toward zero, the model automatically reduced how strongly that neighbor "pulled" the flock together, and increased how firmly it was treated as something to steer around. A robot that stopped became, functionally, an obstacle, without anyone declaring it faulty.</p>
-      </div>
-      <figure class="figure-card">
-        <img src="assets/img/conf-photo-failure.jpg" alt="Overhead photo of five quadcopters flying among obstacles, with two failed robots circled in red dashed lines.">
-        <figcaption><b>What that looked like in the air:</b> two robots (circled) stopped mid-flight during a real test run. The rest of the swarm kept moving past them like any other obstacle, with no special handling and no messages exchanged.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Results that matter</div>
-      <h2>Failure barely showed up in the numbers</h2>
-      <p>I tested swarms of 5 and 25 robots with 0%, 20%, and 40% of robots failing mid-run, repeated 5 times per condition, then validated the toughest case, 40% failure, on real hardware. Robots started on one side of the arena, obstacles sat in the middle, and a finish line marked the other side.</p>
-    </div>
-    <figure class="figure-card reveal" style="max-width:620px; margin:0 auto 40px;">
-      <img src="assets/img/conf-arena-setup.png" alt="Diagram of the test arena: a robot start zone on the left, a grid of obstacles in the center, and a finish line on the right.">
-      <figcaption class="center"><b>The test setup:</b> a randomized field of obstacles between the start zone and finish line, with a random subset of robots failing partway through each run.</figcaption>
-    </figure>
-    <div class="two-col reveal">
-      <figure class="figure-card">
-        <img src="assets/img/conf-chart-completion-time.png" alt="Line chart showing mission completion time versus robot failure rate for a swarm of 5 (red, flat line) and 25 robots (green, gently rising line).">
-        <figcaption><b>Mission completion time</b> as robot failure rose from 0% to 40%. A 5-robot swarm (red) was barely affected. A 25-robot swarm (green) slowed down a little as more paths got blocked, but every non-failed robot still reached the finish line, every time.</figcaption>
-      </figure>
+  <header class="project-hero">
+    <div class="container project-hero-grid">
       <div>
-        <p style="font-size:17px; color:var(--ink-soft)">Flock alignment stayed above <b>0.9</b> in every configuration. Even with nearly half the swarm immobilized, the healthy robots kept moving together rather than scattering into confused clusters.</p>
-        <p style="font-size:17px; color:var(--ink-soft)">On the real 5-quadcopter swarm, at the toughest 40% failure ratio, every working robot completed the course with no inter-robot or robot-obstacle collisions, matching what the simulation predicted.</p>
-        <div class="callout warm" style="margin-top:16px;"><b>Why this matters for deployment:</b> the swarm didn't need to detect and announce a failure. The same lightweight rule that avoided obstacles automatically absorbed broken teammates, with no extra logic, messaging, or human intervention.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section style="background:var(--navy); color:#fff;">
-  <div class="container">
-    <div class="two-col reveal">
-      <div>
-        <div class="eyebrow" style="color:#9db1ff;">Real hardware</div>
-        <h2 style="color:#fff;">Five quadcopters, zero communication</h2>
-        <p class="muted">Each Tello quadcopter carried a Raspberry Pi Zero 2W and a ring of twelve infrared time-of-flight sensors for range-and-bearing sensing. All velocity commands were computed onboard, in a fully distributed and decentralized manner, with no communication between robots at any point. A Vicon Vantage motion-capture system was used only to log ground-truth metrics for scoring the flights, never to control them.</p>
-      </div>
-      <figure class="figure-card" style="background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.14);">
-        <img src="assets/img/conf-photo-hardware.jpg" alt="Close-up of a Tello quadcopter fitted with a Raspberry Pi Zero 2W and a ring of time-of-flight sensors, with quadcopters flying among obstacles in the background.">
-        <figcaption style="color:rgba(255,255,255,.65);"><b>The hardware:</b> a Tello quadcopter carrying a Raspberry Pi Zero 2W and twelve time-of-flight sensors, everything a robot needed to sense, decide, and fly on its own.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section id="demo">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">See it fly</div>
-      <h2>The real flight test</h2>
-      <p>Simulations are convincing, but this is the one that mattered most to me: five real quadcopters, 40% of them failing mid-flight, flying entirely on their own.</p>
-    </div>
-    <div class="reveal">
-      <div class="video-block" data-yt="https://www.youtube-nocookie.com/embed/Qwvp4b3WUjs?autoplay=1&rel=0" data-title="Quadcopter experiment with a swarm of 5 quadcopters, 40% faulty robot density">
-        <img src="https://img.youtube.com/vi/Qwvp4b3WUjs/hqdefault.jpg" alt="Video thumbnail: real quadcopter swarm flight test with faulty robots">
-        <button class="video-play" aria-label="Play video">
-          <span class="circle"><svg width="26" height="26" viewBox="0 0 24 24" fill="#10131a"><path d="M8 5v14l11-7z"/></svg></span>
-        </button>
-        <div class="video-caption">Real 5-quadcopter flight test, 40% failure ratio</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section style="background:var(--paper-alt); border-top:1px solid var(--line);">
-  <div class="container">
-    <div class="two-col reveal">
-      <div class="prose">
-        <div class="eyebrow">Why it matters</div>
-        <h2>Resilience as a side effect, not a special case</h2>
-        <p>The interesting part isn't a fault-detection system bolted on top. There isn't one. Robustness to failure fell directly out of the same predictive, sensing-only rule that avoided obstacles in the first place. That's a useful property for anyone building autonomy that has to work outside a lab: fewer special cases, fewer things that can silently fail themselves.</p>
-        <a class="btn btn-line" href="thesis.html">← Back to: Teaching a Swarm to Think Ahead</a>
-      </div>
-      <div>
-        <p class="small" style="margin-bottom:10px;"><b>Read more</b></p>
-        <div class="chip-row">
-          <a class="btn btn-line btn-sm" href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">IEEE Xplore ↗</a>
-          <a class="btn btn-line btn-sm" href="https://scholar.google.com/scholar?q=%22Giray+Onur%22+flocking+swarm" target="_blank" rel="noopener">Google Scholar ↗</a>
-          <a class="btn btn-line btn-sm" href="https://gitlab.com/predictive-flocking/predictive_flocking_in_the_presence_of_faulty_robots.git" target="_blank" rel="noopener">Simulation code (GitLab) ↗</a>
+        <a class="back-link" href="index.html#projects">← All projects</a>
+        <div class="eyebrow">IEEE/RSJ IROS 2023</div>
+        <h1>Flocking with onboard sensing, even when robots fail</h1>
+        <p class="lede">A decentralized predictive flocking method for cluttered environments. Each robot senses and computes locally, communicates with no other robot, and can move around teammates that become immobilized.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#experiment">Watch experiment</a>
+          <a class="btn btn-ghost" href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">IROS paper</a>
         </div>
       </div>
+      <div class="project-hero-media contain">
+        <img src="assets/img/conf-photo-failure.jpg" alt="Five quadcopters flying in an obstacle field with two immobilized robots marked.">
+      </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<footer>
-  <div class="container">
-    <div class="copy">© <span id="year"></span> Giray Önür.</div>
-    <div class="foot-links">
-      <a href="index.html">Home</a>
-      <a href="thesis.html">Predictive Flocking</a>
-      <a href="https://scholar.google.com/scholar?q=%22Giray+Onur%22+flocking+swarm" target="_blank" rel="noopener">Scholar</a>
-      <a href="https://github.com/GirayOnur" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:girayonur@gmail.com">Email</a>
+  <section class="metric-strip" aria-label="Project highlights">
+    <div class="container metric-grid">
+      <div class="metric">
+        <strong>5 robots</strong>
+        <span>real quadcopters in the final hardware experiment</span>
+      </div>
+      <div class="metric">
+        <strong>40% failure</strong>
+        <span>highest immobilized robot ratio tested</span>
+      </div>
+      <div class="metric">
+        <strong>0 messages</strong>
+        <span>between robots during sensing, planning, and flight</span>
+      </div>
     </div>
-  </div>
-</footer>
+  </section>
 
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="assets/js/main.js"></script>
+  <section>
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <div class="eyebrow">How it works</div>
+        <h2>A stopped neighbor becomes an obstacle</h2>
+        <p>Each Tello quadcopter carried a Raspberry Pi Zero 2W and twelve infrared time-of-flight sensors. An Extended Kalman Filter estimated the relative position and velocity of nearby robots from the range and bearing measurements.</p>
+        <p>When a neighbor slowed toward zero, its attraction to the flock was reduced and collision avoidance took over. The remaining robots could leave it behind and continue around it without an explicit fault message.</p>
+      </div>
+      <figure class="figure-card reveal">
+        <img src="assets/img/conf-photo-hardware.jpg" alt="Tello quadcopter fitted with a Raspberry Pi and a circular range and bearing sensor array.">
+        <figcaption><strong>Onboard stack.</strong> A Tello quadcopter, Raspberry Pi Zero 2W, and a ring of twelve time-of-flight sensors.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-dark" id="experiment">
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="eyebrow">Real robot evidence</div>
+        <h2>Five robots, two immobilized</h2>
+        <p>The final experiment used the hardest tested failure ratio. Every functioning robot crossed the finish line without an inter-robot or robot-obstacle collision.</p>
+      </div>
+      <article class="video-card reveal">
+        <div class="video-block" data-yt="https://www.youtube-nocookie.com/embed/Qwvp4b3WUjs?autoplay=1&rel=0" data-title="Real quadcopter flocking experiment with 40 percent robot failure">
+          <img src="https://img.youtube.com/vi/Qwvp4b3WUjs/hqdefault.jpg" alt="Video thumbnail of five quadcopters flocking around obstacles and faulty robots.">
+          <button class="video-play" type="button" aria-label="Play real robot experiment">
+            <span aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </button>
+        </div>
+        <div class="video-copy">
+          <strong>Real flight test with 40% failure</strong>
+          <p>All sensing and velocity computation ran onboard. Vicon was used only to record ground-truth performance metrics.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="eyebrow">Systematic tests</div>
+        <h2>Failure changed the route, not the outcome</h2>
+        <p>Simulation covered swarms of 5 and 25 robots, with 0%, 20%, and 40% of robots immobilized. The experiment was repeated five times for every combination.</p>
+      </div>
+      <div class="media-grid">
+        <figure class="figure-card reveal">
+          <img src="assets/img/conf-arena-setup.png" alt="Diagram of the robot start zone, obstacle field, and finish line.">
+          <figcaption><strong>Test setup.</strong> Robots moved from the start zone through a randomized obstacle field while selected robots stopped during the run.</figcaption>
+        </figure>
+        <figure class="figure-card reveal">
+          <img src="assets/img/conf-chart-completion-time.png" alt="Mission completion time for small and larger swarms across increasing failure ratios.">
+          <figcaption><strong>Completion time.</strong> The 5-robot swarm was barely affected. The 25-robot swarm slowed as failed robots blocked more paths, but every working robot still finished.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <div class="eyebrow">What the results show</div>
+        <h2>Resilience without a central fallback</h2>
+        <ul class="plain-list">
+          <li>Average alignment remained above 0.9 across all tested swarm sizes and failure ratios.</li>
+          <li>No inter-robot or robot-obstacle collisions were observed in the reported simulations or hardware experiment.</li>
+          <li>The same local rule handled normal neighbors, obstacles, and immobilized robots.</li>
+          <li>Local sensing and computation removed dependence on an inter-robot communication network.</li>
+        </ul>
+      </div>
+      <figure class="figure-card reveal">
+        <img src="assets/img/conf-photo-failure.jpg" alt="Two stopped quadcopters marked while the rest of the swarm continues through the arena.">
+        <figcaption><strong>Failure in the arena.</strong> The marked robots are immobilized. The functioning robots continue around them.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <div class="eyebrow">Research output</div>
+        <h2>Onboard predictive flocking</h2>
+        <p>This project extended the search-based flocking work from the first project with real range and bearing sensing, local state estimation, and explicit tests under robot failures.</p>
+      </div>
+      <div class="page-links reveal">
+        <a class="btn btn-line" href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">IEEE paper</a>
+        <a class="btn btn-line" href="https://gitlab.com/predictive-flocking/predictive_flocking_in_the_presence_of_faulty_robots.git" target="_blank" rel="noopener">Simulation code</a>
+        <a class="btn btn-line" href="thesis.html">Previous project</a>
+        <a class="btn btn-line" href="traffic-control.html">Next project →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Giray Önür</span>
+      <div class="footer-links">
+        <a href="index.html#projects">Projects</a>
+        <a href="traffic-control.html">Adaptive traffic control</a>
+        <a href="mailto:girayonur@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

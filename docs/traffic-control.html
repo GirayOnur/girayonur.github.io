@@ -95,18 +95,41 @@
   </section>
 
   <section class="section-soft">
-    <div class="container story-grid">
-      <div class="story-copy reveal">
-        <div class="eyebrow">Case study</div>
-        <h2>A change in weather conditions</h2>
-        <p>The 5.5 hour multi-class freeway case study changes from good to bad weather after 166 minutes. Weather affects free-flow speed, critical density, and traffic dynamics.</p>
-        <p>The multi-agent framework updates controller parameters every 30 minutes while the route-guidance and ramp-metering controllers act at faster rates.</p>
-        <p>Across 100 case-study runs, multi-agent RL reduced mean total time spent by 6.3% compared with no control and by 1.5% compared with fixed parameters. Its mean result differed from centralized single-agent RL by 0.5% in this setting.</p>
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-copy reveal">
+          <div class="eyebrow">Case study</div>
+          <h2>A change in weather conditions</h2>
+          <p>The 5.5 hour multi-class freeway case study changes from good to bad weather after 166 minutes. Weather affects free-flow speed, critical density, and traffic dynamics.</p>
+          <p>The multi-agent framework updates controller parameters every 30 minutes while the route-guidance and ramp-metering controllers act at faster rates.</p>
+          <p>Across 100 case-study runs without observation noise, multi-agent RL reduced mean total time spent by 6.3% compared with no control and by 1.5% compared with fixed parameters. Its mean result differed from centralized single-agent RL by 0.5% in this setting.</p>
+        </div>
+        <div class="result-table-wrap reveal">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>Comparison without observation noise</th>
+                <th>Mean TTS difference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Multi-agent RL vs no control</strong></td>
+                <td>6.3% lower</td>
+              </tr>
+              <tr>
+                <td>Multi-agent RL vs fixed parameters</td>
+                <td>1.5% lower</td>
+              </tr>
+              <tr>
+                <td>Multi-agent RL vs single-agent RL</td>
+                <td>0.5% lower</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-note">Calculated from mean total time spent across 100 case-study runs without injected observation noise. Lower total time spent means vehicles spend less time in the network.</p>
+        </div>
       </div>
-      <figure class="figure-card reveal">
-        <img src="assets/img/traffic-training-results.png" alt="Training reward curves and total time spent distributions for multi-agent and single-agent RL.">
-        <figcaption><strong>Training and case-study results.</strong> The two RL settings converged similarly. Multi-agent results showed less spread in this comparison.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -147,8 +170,8 @@
   </section>
 
   <section>
-    <div class="container story-grid">
-      <div class="story-copy reveal">
+    <div class="container">
+      <div class="story-copy observation-copy reveal">
         <div class="eyebrow">Observation disturbance</div>
         <h2>Response to noise in one local observation</h2>
         <p>Observation noise was injected only into the route-guidance controller’s input from the 30th minute onward.</p>
@@ -156,31 +179,6 @@
         <div class="callout warm">
           At the largest tested noise level, multi-agent RL had 2.7% lower mean total time spent than single-agent RL.
         </div>
-      </div>
-      <div class="result-table-wrap reveal">
-        <table class="result-table">
-          <thead>
-            <tr>
-              <th>Comparison</th>
-              <th>Difference in mean TTS</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Multi-agent RL vs no control</strong></td>
-              <td>6.3% lower</td>
-            </tr>
-            <tr>
-              <td>Multi-agent RL vs fixed parameters</td>
-              <td>1.5% lower</td>
-            </tr>
-            <tr>
-              <td>Multi-agent RL vs single-agent RL</td>
-              <td>0.5% lower</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="table-note">Calculated from mean total time spent across 100 case-study runs per framework. Lower total time spent means vehicles spend less time in the network.</p>
       </div>
     </div>
   </section>

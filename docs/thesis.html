@@ -1,210 +1,208 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Predictive Flocking for Quadcopter Swarms · Giray Önür</title>
-<meta name="description" content="M.S. thesis and Springer Swarm Intelligence journal paper: a predictive search model that lets quadcopter swarms flock smoothly around static and dynamic obstacles, validated on real hardware and simulated up to 108 robots.">
-<link rel="canonical" href="https://girayonur.github.io/thesis.html">
-
-<link rel="icon" href="assets/img/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-
-<meta property="og:type" content="article">
-<meta property="og:title" content="Teaching a Swarm to Think a Few Steps Ahead">
-<meta property="og:description" content="A predictive search model that kept quadcopter swarms smooth and collision-free around obstacles. M.S. thesis plus Springer journal paper.">
-<meta property="og:image" content="https://girayonur.github.io/assets/img/thesis-arena-topview.jpg">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search-Based Flocking in 2D and 3D | Giray Önür</title>
+  <meta name="description" content="MSc thesis and Swarm Intelligence paper on lightweight predictive search for 2D and 3D quadcopter flocking, including real robot experiments and onboard computation.">
+  <link rel="canonical" href="https://girayonur.github.io/thesis.html">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Search-Based Flocking in 2D and 3D">
+  <meta property="og:description" content="Predictive search for smooth and computationally light quadcopter flocking around obstacles.">
+  <meta property="og:image" content="https://girayonur.github.io/assets/img/conf-photo-swarm.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-
-<nav class="site-nav">
-  <div class="container">
-    <a class="brand" href="index.html">
-      <img class="mark" src="assets/img/icon-192.png" alt="">
-      Giray Önür
-    </a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <div class="nav-links">
-      <a href="index.html" data-page="index.html">Home</a>
-      <a href="thesis.html" data-page="thesis.html">Predictive Flocking</a>
-      <a href="flocking.html" data-page="flocking.html">Fault-Tolerant Swarms</a>
-      <a href="index.html#contact" data-page="">Contact</a>
-      <a class="nav-gh" href="https://github.com/GirayOnur" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        GitHub
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/icon-192.png" alt="">
+        Giray Önür
       </a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <a class="back-link" href="index.html">← Back to home</a>
-      <div class="hero-badges">
-        <span class="hero-badge">M.S. Thesis · METU · Aug 2023</span>
-        <span class="hero-badge">Swarm Intelligence · Springer · 2024</span>
-      </div>
-      <div class="eyebrow">Research · Predictive Flocking</div>
-      <h1>Teaching a Swarm to Think a Few Steps Ahead</h1>
-      <p class="lede">For this M.S. thesis, later published in <i>Swarm Intelligence</i> (Springer), we asked a simple question: could a swarm of small flying robots flock as smoothly as birds do, using only what each robot senses on its own? The answer was a predictive search model that let every robot peek a few moves into the future before deciding where to fly.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://doi.org/10.1007/s11721-024-00234-x" target="_blank" rel="noopener">Read the journal paper ↗</a>
-        <a class="btn btn-ghost" href="#demo">Watch the demo ↓</a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <div class="nav-links">
+        <a href="index.html" data-page="index.html">Home</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#profile">Profile</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-social" href="https://www.linkedin.com/in/giray-onur-531851129/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <div class="hero-media">
-      <img src="assets/img/thesis-arena-topview.jpg" alt="Fisheye top-down view of the indoor flight arena with fabric obstacle columns, used to test the flocking swarm.">
-    </div>
-  </div>
-</header>
+  </nav>
 
-<section class="section-tight">
-  <div class="container">
-    <div class="result-grid reveal">
-      <div class="result-card"><div class="big">108 robots</div><div class="desc">largest swarm simulated, same rule, no re-tuning, no central coordinator</div></div>
-      <div class="result-card"><div class="big">6 quadcopters</div><div class="desc">flown indoors, dodging real static and moving obstacles</div></div>
-      <div class="result-card"><div class="big">≈1.0 order</div><div class="desc">flock alignment score held throughout (1.0 means perfectly in unison)</div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container prose reveal">
-    <div class="eyebrow">The problem</div>
-    <h2>Flocks are easy to admire, hard to engineer</h2>
-    <p class="drop">Birds and fish flock without a leader, a map, or a group chat. Each animal just reacts to its immediate neighbors, and coordinated motion emerges. Swarm robotics has tried to copy this for two decades, usually with <b>reactive</b> rules: treat neighbors and obstacles like magnets, push and pull the robot around in real time. It's cheap to compute, but short-sighted. React to five forces at once and a robot can stall, jitter, or clip an obstacle it technically "saw" a moment too late.</p>
-    <p>The obvious fix is to plan ahead. Full Model Predictive Control can produce beautifully smooth swarms, but it usually needs either a central computer watching every robot, or constant high-bandwidth radio between neighbors and enough onboard compute to solve an optimization problem many times a second. Neither was realistic for the hardware I had: a cheap short-range sensor and a phone-class processor flying indoors with no infrastructure.</p>
-  </div>
-</section>
-
-<section style="background:var(--paper-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-  <div class="container">
-    <div class="two-col reveal">
-      <div class="prose">
-        <div class="eyebrow">The idea</div>
-        <h2>A search tree small enough to run mid-flight</h2>
-        <p>Instead of reacting instant by instant or fully optimizing a trajectory, each robot ran a lightweight <b>beam search</b>: it sketched out a handful of realistic next moves for itself, assumed its neighbors kept their current heading, and scored every resulting mini-future for safety, togetherness with the flock, and progress toward the goal. It committed to the best-scoring move, then repeated the whole process a fraction of a second later.</p>
-        <p>No robot needed to know the others' plans or talk to them over radio. It only needed to see them, briefly, with a short-range sensor. That's what made the model cheap enough to run on the tiny processor riding on a 30-gram quadcopter.</p>
-      </div>
-      <figure class="figure-card">
-        <img src="assets/img/thesis-flow-single.png" alt="Simulated flight paths of a small quadcopter flock bending smoothly around five obstacles, shown as dashed circles.">
-        <figcaption><b>What the search actually produced:</b> flight paths (blue) bending early and smoothly around obstacles (dashed circles). No waypoints, no pre-planned route, just the same short-horizon search repeated over and over.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="container">
-    <div class="two-col reverse reveal">
-      <div class="prose">
-        <div class="eyebrow">Built to scale</div>
-        <h2>The same rule, from a dozen robots to over a hundred</h2>
-        <p>Because every robot only ever reasoned about its own nearby neighbors, the model didn't get more expensive as the swarm grew. I tested it in simulation with swarms of 12, 48, and 108 robots moving through a field of obstacles, with no parameter re-tuning between runs.</p>
-        <p>Across every obstacle density I tested, the flock's <b>alignment</b> and <b>spacing</b> scores, basically how "together" the swarm looked, stayed consistently close to a perfect 1.0, whether the swarm was navigating a light or dense obstacle field.</p>
-        <div class="photo-strip" style="grid-template-columns:1fr 1fr; margin-top:18px;">
-          <img src="assets/img/thesis-chart-order.png" alt="Bar chart of flock alignment score staying close to 1.0 across three obstacle densities." style="aspect-ratio:4/3; object-fit:contain; background:#fff; border-radius:10px;">
-          <img src="assets/img/thesis-chart-cohesion.png" alt="Bar chart of flock spacing/cohesion score staying close to 1.0 across three obstacle densities." style="aspect-ratio:4/3; object-fit:contain; background:#fff; border-radius:10px;">
+  <header class="project-hero">
+    <div class="container project-hero-grid">
+      <div>
+        <a class="back-link" href="index.html#projects">← All projects</a>
+        <div class="eyebrow">MSc thesis · Swarm Intelligence 2024</div>
+        <h1>Search-based flocking in 2D and 3D</h1>
+        <p class="lede">A lightweight predictive search model that lets each robot look a few moves ahead, keep the flock together, and avoid obstacles without solving a large online optimization problem.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#experiments">Watch experiments</a>
+          <a class="btn btn-ghost" href="https://doi.org/10.1007/s11721-024-00234-x" target="_blank" rel="noopener">Journal paper</a>
+          <a class="btn btn-ghost" href="https://open.metu.edu.tr/bitstream/handle/11511/105189/Giray_Onur_Thesis.pdf" target="_blank" rel="noopener">MSc thesis</a>
         </div>
-        <p class="small" style="margin-top:10px;">Flock alignment (left) and spacing (right), measured across low, medium, and high obstacle densities. Both stayed close to the maximum score of 1.0 in every scenario.</p>
       </div>
-      <figure class="figure-card">
-        <img src="assets/img/thesis-flow-dense.png" alt="Simulated trajectories of over one hundred quadcopters flowing around a dense grid of obstacles.">
-        <figcaption><b>Scaling up:</b> 108 simulated robots (green dots) threading a dense obstacle field, the same short-horizon search, run independently by every robot with nothing shared between them.</figcaption>
+      <div class="project-hero-media">
+        <img src="assets/img/conf-photo-swarm.jpg" alt="Six small quadcopters flying between cylindrical obstacles in an indoor arena.">
+      </div>
+    </div>
+  </header>
+
+  <section class="metric-strip" aria-label="Project highlights">
+    <div class="container metric-grid">
+      <div class="metric">
+        <strong>2D and 3D</strong>
+        <span>real quadcopter flocking with the same model parameters</span>
+      </div>
+      <div class="metric">
+        <strong>under 1 ms</strong>
+        <span>onboard velocity computation in the hardest tested setting</span>
+      </div>
+      <div class="metric">
+        <strong>108 robots</strong>
+        <span>largest swarm used in the related 2D simulation study</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <div class="eyebrow">The idea</div>
+        <h2>Predict enough to move smoothly</h2>
+        <p>Reactive flocking rules can become short-sighted in clutter. Full MPC can be too demanding for small robots. This work sits between them.</p>
+        <p>Each robot builds a small search tree of possible next motions, predicts nearby motion over a short horizon, and scores the options for alignment, spacing, obstacle clearance, and progress.</p>
+        <p>The thesis developed both multi-step and single-step versions. The single-step model made onboard 2D and 3D flight practical on the Crazyflie platform.</p>
+      </div>
+      <figure class="figure-card reveal">
+        <img src="assets/img/thesis-flow-single.png" alt="Simulated quadcopter trajectories curving around circular obstacles.">
+        <figcaption><strong>Short-horizon search.</strong> The robots begin steering before reaching an obstacle, then repeat the same small decision problem at the next step.</figcaption>
       </figure>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="demo" style="background:var(--navy); color:#fff;">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow" style="color:#9db1ff;">Flying it for real</div>
-      <h2 style="color:#fff;">Off the simulator, into the arena</h2>
-      <p class="muted">I validated the model on a swarm of six quadcopters flying indoors, in both a flat 2D layout and full 3D flight with altitude changes, weaving around fixed obstacle columns and a person-moved dynamic obstacle. A Vicon motion-capture system logged ground truth for scoring the flights. It wasn't used to control the robots.</p>
-    </div>
-
-    <div class="photo-strip reveal" style="grid-template-columns:1fr 1fr; margin-bottom:26px;">
-      <img src="assets/img/thesis-quadcopter-1.jpg" alt="Close-up of one of the custom-built micro quadcopters flown in the experiments.">
-      <img src="assets/img/thesis-quadcopter-2.jpg" alt="Close-up of another quadcopter platform flown in the experiments.">
-    </div>
-
-    <div class="reveal" style="margin-bottom:22px;">
-      <div class="video-block" data-yt="https://www.youtube-nocookie.com/embed/cDCNt7FhMMU?autoplay=1&rel=0" data-title="Supplementary video: predictive search model flocking experiments">
-        <img src="https://img.youtube.com/vi/cDCNt7FhMMU/hqdefault.jpg" alt="Video thumbnail: quadcopter swarm flocking experiment">
-        <button class="video-play" aria-label="Play video">
-          <span class="circle"><svg width="26" height="26" viewBox="0 0 24 24" fill="#10131a"><path d="M8 5v14l11-7z"/></svg></span>
-        </button>
-        <div class="video-caption">Full experiment reel: static and dynamic obstacles, 2D and 3D flight</div>
+  <section class="section-dark" id="experiments">
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="eyebrow">Real robot experiments</div>
+        <h2>Two dimensions, then three</h2>
+        <p>Six Crazyflie quadcopters were tested around physical cylindrical obstacles. In 2D they held a common altitude. In 3D they could also adjust altitude to maintain spacing.</p>
+      </div>
+      <div class="media-grid">
+        <article class="video-card reveal">
+          <div class="video-block" data-yt="https://www.youtube-nocookie.com/embed/RTokXUy-2Iw?autoplay=1&rel=0" data-title="2D search-based flocking with real quadcopters">
+            <img src="https://img.youtube.com/vi/RTokXUy-2Iw/hqdefault.jpg" alt="Video thumbnail of 2D quadcopter flocking.">
+            <button class="video-play" type="button" aria-label="Play 2D flocking video">
+              <span aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="video-copy">
+            <strong>2D flocking</strong>
+            <p>Common altitude, onboard velocity computation, and obstacle avoidance.</p>
+          </div>
+        </article>
+        <article class="video-card reveal">
+          <div class="video-block" data-yt="https://www.youtube-nocookie.com/embed/pgqGH97YklE?autoplay=1&rel=0" data-title="3D search-based flocking with real quadcopters">
+            <img src="https://img.youtube.com/vi/pgqGH97YklE/hqdefault.jpg" alt="Video thumbnail of 3D quadcopter flocking.">
+            <button class="video-play" type="button" aria-label="Play 3D flocking video">
+              <span aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="video-copy">
+            <strong>3D flocking</strong>
+            <p>The same parameters, with altitude available as another direction of motion.</p>
+          </div>
+        </article>
       </div>
     </div>
+  </section>
 
-    <div class="video-grid reveal">
-      <div class="video-block" data-yt="https://www.youtube-nocookie.com/embed/RTokXUy-2Iw?autoplay=1&rel=0" data-title="2D flocking with real quadcopters among static obstacles">
-        <img src="https://img.youtube.com/vi/RTokXUy-2Iw/hqdefault.jpg" alt="Video thumbnail: 2D quadcopter flocking among static obstacles">
-        <button class="video-play" aria-label="Play video">
-          <span class="circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="#10131a"><path d="M8 5v14l11-7z"/></svg></span>
-        </button>
-        <div class="video-caption">2D flight, static obstacles</div>
+  <section class="section-soft">
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="eyebrow">Performance</div>
+        <h2>Simulation and hardware told a similar story</h2>
+        <p>In both 2D and 3D tests, the real swarm remained aligned, tracked the intended speed, and kept safe distances from robots and obstacles. The figures compare real experiments in purple with matched simulations in blue.</p>
       </div>
-      <div class="video-block" data-yt="https://www.youtube-nocookie.com/embed/pgqGH97YklE?autoplay=1&rel=0" data-title="3D flocking with real quadcopters among static obstacles">
-        <img src="https://img.youtube.com/vi/pgqGH97YklE/hqdefault.jpg" alt="Video thumbnail: 3D quadcopter flocking with altitude changes among static obstacles">
-        <button class="video-play" aria-label="Play video">
-          <span class="circle"><svg width="22" height="22" viewBox="0 0 24 24" fill="#10131a"><path d="M8 5v14l11-7z"/></svg></span>
-        </button>
-        <div class="video-caption">3D flight, altitude changes included</div>
+      <div class="media-grid">
+        <figure class="figure-card reveal">
+          <img src="assets/img/thesis-2d-results.png" alt="Plots comparing real and simulated 2D flocking trajectories, alignment, speed, spacing, and obstacle distance.">
+          <figcaption><strong>2D results.</strong> Real and simulated trajectories and flocking metrics over the same 20 second run.</figcaption>
+        </figure>
+        <figure class="figure-card reveal">
+          <img src="assets/img/thesis-3d-results.png" alt="Plots comparing real and simulated 3D flocking trajectories, altitude, alignment, speed, spacing, and obstacle distance.">
+          <figcaption><strong>3D results.</strong> The side view shows altitude staying within its bounds while the flock maintains spacing.</figcaption>
+        </figure>
       </div>
     </div>
-    <p class="video-links">More clips: <a href="https://www.youtube.com/playlist?list=PLY04vZs6xGr-zt8cNPUsugZZvfGsemAxm" target="_blank" rel="noopener">dynamic-obstacle test ↗</a> · <a href="https://www.youtube.com/playlist?list=PLY04vZs6xGr8xD5bYcBwiyw60RG_-SJAG" target="_blank" rel="noopener">search-heuristic comparison ↗</a></p>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="container prose reveal">
-    <div class="eyebrow">Why it matters</div>
-    <h2>Built for the field, not just the lab</h2>
-    <p>Everything here ran fully onboard and fully decentralized: no ground station, no inter-robot radio link, no GPS. That matters because the real use cases for swarms, like search and rescue, environmental monitoring, and inspection, are exactly the places where communication infrastructure and centralized compute are unreliable or absent.</p>
-    <p>It also means the same core idea was cheap to extend. The follow-up project below adds the ability to keep flocking safely even when robots in the swarm fail mid-mission.</p>
-    <a class="btn btn-line" href="flocking.html">Continue to: Flocking That Survives Failure →</a>
-  </div>
-</section>
-
-<section class="section-tight" style="background:var(--paper-alt); border-top:1px solid var(--line);">
-  <div class="container reveal">
-    <div class="eyebrow">Read more</div>
-    <div class="chip-row">
-      <a class="btn btn-line btn-sm" href="https://doi.org/10.1007/s11721-024-00234-x" target="_blank" rel="noopener">Journal paper (DOI) ↗</a>
-      <a class="btn btn-line btn-sm" href="https://scholar.google.com/scholar?q=%22Giray+Onur%22+flocking+swarm" target="_blank" rel="noopener">Google Scholar ↗</a>
-      <a class="btn btn-line btn-sm" href="https://doi.org/10.5281/zenodo.7469775" target="_blank" rel="noopener">Experiment data (Zenodo) ↗</a>
-      <a class="btn btn-line btn-sm" href="https://open.metu.edu.tr/bitstream/handle/11511/105189/Giray_Onur_Thesis.pdf" target="_blank" rel="noopener">Thesis via METU repository ↗</a>
+  <section>
+    <div class="container story-grid wide-media">
+      <div class="story-copy reveal">
+        <div class="eyebrow">Onboard implementation</div>
+        <h2>Small enough for the flight controller</h2>
+        <p>For the single-step experiments, the flocking model ran on each Crazyflie’s STM32F405 microcontroller and produced its velocity command onboard.</p>
+        <p>In a 20 second hardware-in-the-loop test with the maximum tested number of neighbors and obstacles, every 3D velocity update took less than 1 ms.</p>
+        <div class="callout">
+          <strong>Experimental boundary:</strong> position data came from Vicon over radio, and contour sensing was emulated onboard. The related multi-step real-robot experiments used central computation.
+        </div>
+      </div>
+      <figure class="figure-card reveal">
+        <img src="assets/img/thesis-compute-time.png" alt="Plot of onboard computation time remaining below one millisecond for 20 seconds.">
+        <figcaption><strong>Worst tested computation case.</strong> The controller computed each next velocity in less than 1 ms.</figcaption>
+      </figure>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="container">
-    <div class="copy">© <span id="year"></span> Giray Önür.</div>
-    <div class="foot-links">
-      <a href="index.html">Home</a>
-      <a href="flocking.html">Fault-Tolerant Swarms</a>
-      <a href="https://scholar.google.com/scholar?q=%22Giray+Onur%22+flocking+swarm" target="_blank" rel="noopener">Scholar</a>
-      <a href="https://github.com/GirayOnur" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:girayonur@gmail.com">Email</a>
+  <section class="section-soft">
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <div class="eyebrow">Research outputs</div>
+        <h2>One project, several levels of validation</h2>
+        <ul class="plain-list">
+          <li>Large-scale simulation and comparison with reactive potential-field flocking.</li>
+          <li>Real 2D and 3D flights with onboard single-step search.</li>
+          <li>Static and dynamic obstacle experiments for the multi-step model.</li>
+          <li>Open experiment data and full thesis documentation.</li>
+        </ul>
+      </div>
+      <div class="page-links reveal">
+        <a class="btn btn-line" href="https://doi.org/10.1007/s11721-024-00234-x" target="_blank" rel="noopener">Swarm Intelligence paper</a>
+        <a class="btn btn-line" href="https://open.metu.edu.tr/bitstream/handle/11511/105189/Giray_Onur_Thesis.pdf" target="_blank" rel="noopener">MSc thesis</a>
+        <a class="btn btn-line" href="https://doi.org/10.5281/zenodo.7469775" target="_blank" rel="noopener">Experiment data</a>
+        <a class="btn btn-line" href="flocking.html">Next project →</a>
+      </div>
     </div>
-  </div>
-</footer>
+  </section>
 
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="assets/js/main.js"></script>
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Giray Önür</span>
+      <div class="footer-links">
+        <a href="index.html#projects">Projects</a>
+        <a href="traffic-control.html">Adaptive traffic control</a>
+        <a href="mailto:girayonur@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

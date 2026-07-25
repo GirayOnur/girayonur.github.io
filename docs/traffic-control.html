@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adaptive Traffic Control with Multi-Agent RL | Giray Önür</title>
+  <meta name="description" content="Multi-agent reinforcement learning for adaptive tuning of parameterized traffic controllers, with a global training reward, decentralized deployment, changing weather, and resilience to local disturbances.">
+  <link rel="canonical" href="https://girayonur.github.io/traffic-control.html">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Adaptive Traffic Control with Multi-Agent RL">
+  <meta property="og:description" content="Local RL agents cooperate through a global reward and tune feedback controllers for changing traffic conditions.">
+  <meta property="og:image" content="https://girayonur.github.io/assets/img/traffic-weather-change.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/icon-192.png" alt="">
+        Giray Önür
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <div class="nav-links">
+        <a href="index.html" data-page="index.html">Home</a>
+        <a href="index.html#projects" class="active">Projects</a>
+        <a href="index.html#profile">Profile</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-social" href="https://www.linkedin.com/in/giray-onur-531851129/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="project-hero">
+    <div class="container project-hero-grid">
+      <div>
+        <a class="back-link" href="index.html#projects">← All projects</a>
+        <div class="eyebrow">Multi-agent reinforcement learning · 2026</div>
+        <h1>Adaptive traffic control with local agents and a shared objective</h1>
+        <p class="lede">A multi-agent RL framework that tunes the parameters of existing feedback controllers. It keeps fast control simple, adapts on a slower time scale, and allows trained agents to operate locally.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#videos">Watch comparisons</a>
+          <a class="btn btn-ghost" href="https://arxiv.org/abs/2512.07417" target="_blank" rel="noopener">Read paper</a>
+          <a class="btn btn-ghost" href="https://github.com/GirayOnur/Adaptive-Tuning-of-Parameterized-Traffic-Controllers-via-Multi-Agent-Reinforcement-Learning" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+      <div class="project-hero-media contain">
+        <img src="assets/img/traffic-weather-change.png" alt="Side-by-side simulated freeway networks comparing adaptive tuning with constant controller parameters during bad weather.">
+      </div>
+    </div>
+  </header>
+
+  <section class="metric-strip" aria-label="Project highlights">
+    <div class="container metric-grid">
+      <div class="metric">
+        <strong>3 agents</strong>
+        <span>one route-guidance tuner and two ramp-metering tuners</span>
+      </div>
+      <div class="metric">
+        <strong>1 global reward</strong>
+        <span>shared network objective during decentralized learning</span>
+      </div>
+      <div class="metric">
+        <strong>local deployment</strong>
+        <span>each trained agent acts from its own observation</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="eyebrow">Architecture</div>
+        <h2>Learning tunes the controller, not every control input</h2>
+        <p>The framework separates adaptation from fast feedback control. This reduces the learning problem while keeping the feedback controllers responsive.</p>
+      </div>
+      <div class="process-grid reveal">
+        <article class="process-step">
+          <span class="step">01 · Shared objective</span>
+          <h3>Cooperate during learning</h3>
+          <p>All agents receive the same global reward based on total time spent and control smoothness.</p>
+        </article>
+        <article class="process-step">
+          <span class="step">02 · Local tuning</span>
+          <h3>Adapt controller parameters</h3>
+          <p>Each agent uses local observations to tune its route-guidance or ramp-metering controller.</p>
+        </article>
+        <article class="process-step">
+          <span class="step">03 · Fast feedback</span>
+          <h3>Keep the lower layer reactive</h3>
+          <p>The feedback controllers continue computing control inputs more frequently than RL updates.</p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top: 18px;">
+        <strong>Deployment detail:</strong> a central mechanism may be used to compute and distribute the global reward during training. Once training is complete, the agents are deployed in a fully decentralized way.
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <div class="eyebrow">Changing conditions</div>
+        <h2>Adaptive tuning under a weather shift</h2>
+        <p>The 5.5 hour multi-class freeway case study changes from good to bad weather after 166 minutes. Weather affects free-flow speed, critical density, and traffic dynamics.</p>
+        <p>The multi-agent framework updates controller parameters every 30 minutes while the route-guidance and ramp-metering controllers act at faster rates.</p>
+        <p>Across 100 case-study runs, both adaptive RL approaches improved on fixed parameters and no control. The multi-agent framework performed similarly to centralized single-agent RL.</p>
+      </div>
+      <figure class="figure-card reveal">
+        <img src="assets/img/traffic-training-results.png" alt="Training reward curves and total time spent distributions for multi-agent and single-agent RL.">
+        <figcaption><strong>Training and case-study results.</strong> The two RL settings converged similarly. Multi-agent results showed less spread in this comparison.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-dark" id="videos">
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="eyebrow">Simulation videos</div>
+        <h2>Two comparisons, one network</h2>
+        <p>The videos replay saved MATLAB case-study states at 300 times real time. They are illustrative matched-seed runs, while the reported paper results aggregate many runs.</p>
+      </div>
+      <div class="media-grid">
+        <article class="video-card reveal">
+          <div class="video-block">
+            <video class="local-video" controls preload="metadata" playsinline poster="assets/img/traffic-weather-change.png">
+              <source src="assets/video/adaptive-vs-fixed.mp4" type="video/mp4">
+              Your browser does not support embedded MP4 video.
+            </video>
+          </div>
+          <div class="video-copy">
+            <strong>Effectiveness under changing weather</strong>
+            <p>Multi-agent adaptive tuning compared with constant controller parameters, with no observation disturbance.</p>
+          </div>
+        </article>
+        <article class="video-card reveal">
+          <div class="video-block">
+            <video class="local-video" controls preload="metadata" playsinline poster="assets/img/traffic-disturbance.png">
+              <source src="assets/video/multi-vs-single-disturbance.mp4" type="video/mp4">
+              Your browser does not support embedded MP4 video.
+            </video>
+          </div>
+          <div class="video-copy">
+            <strong>Resilience to a local disturbance</strong>
+            <p>Multi-agent and single-agent adaptive tuning at the paper’s maximum observation-noise level.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <div class="eyebrow">Robustness</div>
+        <h2>Local disturbance stayed local</h2>
+        <p>Observation noise was injected only into the route-guidance controller’s input from the 30th minute onward.</p>
+        <p>As the noise level increased, mean total time spent for the multi-agent setting remained nearly constant. The single-agent setting became slower and more variable because the disturbed observation affected one policy that tuned every controller.</p>
+        <div class="callout warm">
+          At the strongest tested noise level, mean TTS was 7580.8 veh·h for multi-agent RL and 7789.7 veh·h for single-agent RL. Lower is better.
+        </div>
+      </div>
+      <div class="result-table-wrap reveal">
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>Approach</th>
+              <th>Mean TTS</th>
+              <th>Standard deviation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Multi-agent RL</strong></td>
+              <td>7544.1 veh·h</td>
+              <td>41.1</td>
+            </tr>
+            <tr>
+              <td>Single-agent RL</td>
+              <td>7583.1 veh·h</td>
+              <td>38.1</td>
+            </tr>
+            <tr>
+              <td>Fixed parameters</td>
+              <td>7656.7 veh·h</td>
+              <td>42.5</td>
+            </tr>
+            <tr>
+              <td>No control</td>
+              <td>8054.3 veh·h</td>
+              <td>36.8</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note">Paper results across 100 case-study runs per selected framework. TTS is total time spent by all vehicles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <div class="eyebrow">Research output</div>
+        <h2>Adaptive tuning for coordinated traffic management</h2>
+        <p>Giray Önür, Azita Dabiri, and Bart De Schutter. The paper, source code, and complete case-study setup are available below.</p>
+      </div>
+      <div class="page-links reveal">
+        <a class="btn btn-line" href="https://arxiv.org/abs/2512.07417" target="_blank" rel="noopener">arXiv paper</a>
+        <a class="btn btn-line" href="https://github.com/GirayOnur/Adaptive-Tuning-of-Parameterized-Traffic-Controllers-via-Multi-Agent-Reinforcement-Learning" target="_blank" rel="noopener">Source code</a>
+        <a class="btn btn-line" href="flocking.html">Previous project</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Giray Önür</span>
+      <div class="footer-links">
+        <a href="index.html#projects">Projects</a>
+        <a href="https://github.com/GirayOnur" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:girayonur@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

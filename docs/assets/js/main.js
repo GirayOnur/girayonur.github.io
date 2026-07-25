@@ -8,15 +8,18 @@
     toggle.addEventListener("click", function () {
       var open = links.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("nav-open", open);
     });
     links.querySelectorAll("a").forEach(function (a) {
       a.addEventListener("click", function () {
         links.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("nav-open");
       });
     });
   }
 
-  // Reveal-on-scroll (progressive enhancement only — see style.css).
+  // Reveal-on-scroll progressive enhancement.
   // Content is visible by default; here we opt elements into a starting
   // "hidden" state right before observing them, so a stalled/failed script
   // never leaves real content invisible.
@@ -71,4 +74,9 @@
       a.classList.add("active");
     }
   });
+
+  var year = document.getElementById("year");
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
 })();

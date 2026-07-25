@@ -1,257 +1,306 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Giray Önür · Swarm Robotics & Embedded Control Engineer</title>
-<meta name="description" content="Giray Önür builds predictive flocking algorithms that let swarms of small autonomous quadcopters navigate obstacles and survive robot failures using only onboard sensing.">
-<link rel="canonical" href="https://girayonur.github.io/">
-
-<link rel="icon" href="assets/img/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Giray Önür · Swarm Robotics & Embedded Control Engineer">
-<meta property="og:description" content="Predictive flocking for quadcopter swarms: obstacle avoidance, fault tolerance, and fully onboard decentralized control.">
-<meta property="og:image" content="https://girayonur.github.io/assets/img/conf-photo-swarm.jpg">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Giray Önür",
-  "url": "https://girayonur.github.io/",
-  "sameAs": ["https://github.com/GirayOnur"],
-  "email": "mailto:girayonur@gmail.com",
-  "jobTitle": "Robotics Engineer",
-  "affiliation": {
-    "@type": "CollegeOrUniversity",
-    "name": "Middle East Technical University"
-  },
-  "alumniOf": {
-    "@type": "CollegeOrUniversity",
-    "name": "Middle East Technical University"
-  },
-  "knowsAbout": ["Swarm Robotics", "Flocking", "Embedded Systems", "Control Theory", "Motion Planning", "State Estimation"]
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giray Önür | Learning-Based Control for Intelligent Systems</title>
+  <meta name="description" content="Giray Önür is a PhD candidate at TU Delft working on optimization-based and learning-based control for intelligent transportation networks, autonomous systems, and robot swarms.">
+  <link rel="canonical" href="https://girayonur.github.io/">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Giray Önür | Control, Learning, and Intelligent Systems">
+  <meta property="og:description" content="Research in control, optimization, reinforcement learning, multi-agent systems, transportation, and robotics.">
+  <meta property="og:image" content="https://girayonur.github.io/assets/img/conf-photo-swarm.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Giray Önür",
+    "url": "https://girayonur.github.io/",
+    "email": "mailto:girayonur@gmail.com",
+    "jobTitle": "PhD Candidate",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Delft University of Technology"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Middle East Technical University"
+    },
+    "sameAs": [
+      "https://github.com/GirayOnur",
+      "https://www.linkedin.com/in/giray-onur-531851129/"
+    ],
+    "knowsAbout": [
+      "Control Theory",
+      "Model Predictive Control",
+      "Optimization",
+      "Reinforcement Learning",
+      "Multi-Agent Systems",
+      "Intelligent Transportation",
+      "Robotics",
+      "Autonomous Systems"
+    ]
+  }
+  </script>
 </head>
 <body>
-
-<nav class="site-nav">
-  <div class="container">
-    <a class="brand" href="index.html">
-      <img class="mark" src="assets/img/icon-192.png" alt="">
-      Giray Önür
-    </a>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <div class="nav-links">
-      <a href="index.html" data-page="index.html">Home</a>
-      <a href="thesis.html" data-page="thesis.html">Predictive Flocking</a>
-      <a href="flocking.html" data-page="flocking.html">Fault-Tolerant Swarms</a>
-      <a href="index.html#contact" data-page="">Contact</a>
-      <a class="nav-gh" href="https://github.com/GirayOnur" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        GitHub
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/icon-192.png" alt="">
+        Giray Önür
       </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <div class="nav-links">
+        <a href="index.html" data-page="index.html">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#profile">Profile</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-social" href="https://www.linkedin.com/in/giray-onur-531851129/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
-  </div>
-</nav>
+  </nav>
 
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="hero-badges">
-        <span class="hero-badge">M.S. Mechanical Engineering · METU</span>
-        <span class="hero-badge">Center for Robotics &amp; AI (ROMER)</span>
-      </div>
-      <div class="eyebrow">Swarm Robotics · Embedded Control · Autonomy</div>
-      <h1>I taught small flying robots to move like a flock of birds.</h1>
-      <p class="lede">During my master's, our research group designed predictive flocking algorithms that let swarms of low-cost quadcopters weave through obstacles, keep formation, and shrug off broken teammates. Each robot worked this out using only what it could sense on its own, with no radio chatter and no central brain telling it what to do.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="thesis.html">See the research →</a>
-        <a class="btn btn-ghost" href="mailto:girayonur@gmail.com">Email me</a>
-        <a class="btn btn-ghost" href="https://github.com/GirayOnur" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </div>
-    <div class="hero-media">
-      <img src="assets/img/conf-photo-swarm.jpg" alt="Five quadcopters with glowing blue lights flying low among tall fabric obstacle columns in the indoor test arena.">
-    </div>
-  </div>
-</header>
-
-<section id="about">
-  <div class="container about-grid">
-    <div class="reveal">
-      <div class="portrait-frame">
-        <img src="assets/img/thesis-arena-room.jpg" alt="The indoor flight arena at METU ROMER, with fabric obstacle columns used in the flocking experiments.">
-      </div>
-      <ul class="fact-list">
-        <li><b>Based in</b> Ankara, Turkey</li>
-        <li><b>Degree</b> M.S. Mechanical Engineering, METU, 2023</li>
-        <li><b>Lab</b> Center for Robotics &amp; AI (ROMER), METU</li>
-        <li><b>Advisors</b> Assoc. Prof. A. E. Turgut &amp; Assoc. Prof. E. Şahin</li>
-        <li><b>Focus</b> Swarm robotics, motion planning, embedded control</li>
-      </ul>
-    </div>
-    <div class="reveal">
-      <div class="eyebrow">About</div>
-      <h2>Turning flocking birds into flight code</h2>
-      <p style="font-size:17px; color:var(--ink-soft)">I'm a mechanical engineer who ended up writing flight-control firmware. At METU's Center for Robotics and Artificial Intelligence, I worked on a question that sounds simple and isn't: how do you get a swarm of small, cheap flying robots to move together smoothly through clutter, using only what each robot can sense on its own?</p>
-      <p style="font-size:17px; color:var(--ink-soft)">We built a <b>predictive search model</b>. Every robot built a short-lived, computationally cheap mental model of what happens next, for itself, its neighbors, and nearby obstacles, and picked the smoothest safe path forward. No robot needed to hear from the others. It flew on real indoor quadcopter swarms, scaled cleanly to simulations of over a hundred robots, and kept flocks coordinated even when close to half the swarm stopped working mid-flight.</p>
-      <p style="font-size:17px; color:var(--ink-soft)">The work spanned the full stack: control theory and search algorithms on paper, Python and ROS simulation at scale, and C firmware running on Raspberry Pi and Crazyflie-class hardware in the air. It was published in <i>Swarm Intelligence</i> (Springer) and presented at <i>IEEE/RSJ IROS 2023</i>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section-tight" style="background:var(--paper-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-  <div class="container reveal">
-    <div class="eyebrow">Toolbox</div>
-    <h2 style="margin-bottom:20px;">Skills</h2>
-    <div class="chip-row">
-      <span class="skill-chip">Python</span>
-      <span class="skill-chip">ROS</span>
-      <span class="skill-chip">MATLAB</span>
-      <span class="skill-chip">Embedded C</span>
-      <span class="skill-chip">Crazyflie</span>
-      <span class="skill-chip">Raspberry Pi</span>
-      <span class="skill-chip">Control Theory</span>
-      <span class="skill-chip">Motion Planning</span>
-      <span class="skill-chip">Kalman Filtering</span>
-      <span class="skill-chip">Sensor Fusion</span>
-      <span class="skill-chip">Swarm Robotics</span>
-      <span class="skill-chip">Monte Carlo Simulation</span>
-      <span class="skill-chip">Statistical Analysis</span>
-      <span class="skill-chip">Vicon Motion Capture</span>
-      <span class="skill-chip">Technical Writing</span>
-    </div>
-  </div>
-</section>
-
-<section id="research">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Featured Research</div>
-      <h2>Two ways to make a swarm fly smart</h2>
-      <p>Both projects grew out of the same core idea: let each robot predict a few steps ahead. I applied it to two different hard problems.</p>
-    </div>
-    <div class="grid-2">
-      <a class="card reveal" href="thesis.html">
-        <div class="card-media"><img src="assets/img/thesis-arena-topview.jpg" alt="Fisheye top-down view of the indoor flight arena with fabric obstacle columns, used to test the flocking swarm."></div>
-        <div class="card-body">
-          <div class="chip-row" style="margin-bottom:2px;"><span class="tag">M.S. Thesis · METU 2023</span><span class="tag tag-warm">Swarm Intelligence · Springer 2024</span></div>
-          <h3>Teaching a Swarm to Think a Few Steps Ahead</h3>
-          <p>A predictive search model that kept quadcopter swarms smooth and collision-free around static and moving obstacles. Flown on 6 real quadcopters, simulated up to 108.</p>
-          <div class="card-foot">Read the research <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
-        </div>
-      </a>
-      <a class="card reveal" href="flocking.html">
-        <div class="card-media"><img src="assets/img/conf-photo-failure.jpg" alt="Overhead photo of five quadcopters flying among obstacles, with two failed robots circled in red."></div>
-        <div class="card-body">
-          <div class="chip-row" style="margin-bottom:2px;"><span class="tag">IEEE/RSJ IROS 2023</span><span class="tag tag-line">Detroit, USA</span></div>
-          <h3>Flocking That Survives Failure</h3>
-          <p>Extending the model so a swarm kept flying in formation even when nearly half the robots broke down mid-flight. Validated on 5 fully autonomous, onboard-sensing quadcopters.</p>
-          <div class="card-foot">Read the research <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></div>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section style="background:var(--paper-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="eyebrow">Publications</div>
-      <h2>The paper trail</h2>
-      <p>Full list on <a href="https://scholar.google.com/scholar?q=%22Giray+Onur%22+flocking+swarm" target="_blank" rel="noopener">Google Scholar ↗</a></p>
-    </div>
-    <div class="pub-list reveal">
-      <div class="pub-row">
-        <div class="pub-year">2024</div>
-        <div>
-          <h4>Predictive search model of flocking for quadcopter swarm in the presence of static and dynamic obstacles</h4>
-          <p>Giray Önür, Ali Emre Turgut, Erol Şahin. <i>Swarm Intelligence</i> (Springer), vol. 18, pp. 187 to 213.</p>
-        </div>
-        <div class="pub-links">
-          <a class="btn btn-line btn-sm" href="thesis.html">Project page</a>
-          <a class="btn btn-line btn-sm" href="https://doi.org/10.1007/s11721-024-00234-x" target="_blank" rel="noopener">DOI ↗</a>
-        </div>
-      </div>
-      <div class="pub-row">
-        <div class="pub-year">2023</div>
-        <div>
-          <h4>Onboard Predictive Flocking of Quadcopter Swarm in the Presence of Obstacles and Faulty Robots</h4>
-          <p>Giray Önür, Mehmet Şahin, Erhan Ege Keyvan, Ali Emre Turgut, Erol Şahin. <i>IEEE/RSJ IROS 2023</i>, Detroit, USA.</p>
-        </div>
-        <div class="pub-links">
-          <a class="btn btn-line btn-sm" href="flocking.html">Project page</a>
-          <a class="btn btn-line btn-sm" href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">DOI ↗</a>
-        </div>
-      </div>
-      <div class="pub-row">
-        <div class="pub-year">2023</div>
-        <div>
-          <h4>Development of a Predictive Search Model of Flocking for Robot Swarms</h4>
-          <p>Giray Önür. M.S. Thesis, Middle East Technical University. Advisors: A. E. Turgut, E. Şahin.</p>
-        </div>
-        <div class="pub-links">
-          <a class="btn btn-line btn-sm" href="thesis.html">Project page</a>
-          <a class="btn btn-line btn-sm" href="https://open.metu.edu.tr/bitstream/handle/11511/105189/Giray_Onur_Thesis.pdf" target="_blank" rel="noopener">METU Repository ↗</a>
-        </div>
-      </div>
-      <div class="pub-row">
-        <div class="pub-year">2022</div>
-        <div>
-          <h4>Mind the Gap! Predictive Flocking of Aerial Robot Swarm in Cluttered Environments</h4>
-          <p>Giray Önür, Ali Emre Turgut, Erol Şahin. <i>International Conference on Swarm Intelligence (ANTS)</i>, Springer, pp. 171 to 182.</p>
-        </div>
-        <div class="pub-links">
-          <a class="btn btn-line btn-sm" href="https://link.springer.com/chapter/10.1007/978-3-031-20176-9_14" target="_blank" rel="noopener">DOI ↗</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="container reveal">
-    <div class="cta">
+  <header class="home-hero">
+    <div class="container hero-grid">
       <div>
-        <h2>Connect</h2>
-        <p>Open to robotics, autonomy, and controls engineering roles. Feel free to reach out, I usually reply quickly.</p>
+        <div class="eyebrow">PhD Candidate · TU Delft</div>
+        <h1>I work where control, learning, and complex systems meet.</h1>
+        <p class="lede">I am Giray Önür, a mechanical engineer developing optimization-based and learning-based control methods for intelligent transportation networks, autonomous systems, and robot swarms.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn btn-ghost" href="mailto:girayonur@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/GirayOnur" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
-      <div class="cta-actions">
-        <a class="btn btn-primary" href="mailto:girayonur@gmail.com">girayonur@gmail.com</a>
-        <a class="btn btn-ghost" href="https://github.com/GirayOnur" target="_blank" rel="noopener">GitHub ↗</a>
+      <div class="hero-visual">
+        <img src="assets/img/conf-photo-swarm.jpg" alt="A group of quadcopters flying among tall obstacles in an indoor test arena.">
+        <div class="hero-note">
+          <strong>From methods to experiments</strong>
+          Control design, simulation, real robot validation, and clear technical communication.
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<footer>
-  <div class="container">
-    <div class="copy">© <span id="year"></span> Giray Önür.</div>
-    <div class="foot-links">
-      <a href="thesis.html">Predictive Flocking</a>
-      <a href="flocking.html">Fault-Tolerant Swarms</a>
-      <a href="https://scholar.google.com/scholar?q=%22Giray+Onur%22+flocking+swarm" target="_blank" rel="noopener">Scholar</a>
-      <a href="https://github.com/GirayOnur" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:girayonur@gmail.com">Email</a>
+  <section aria-labelledby="strengths-title">
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="eyebrow">What I bring</div>
+        <h2 id="strengths-title">A combination of methods and systems</h2>
+        <p>My work connects rigorous control methods with learning, simulation, and experimental systems.</p>
+      </div>
+      <div class="strength-grid reveal">
+        <article class="strength">
+          <span class="strength-number">01</span>
+          <h3>Control and optimization</h3>
+          <p>Control theory, MPC, predictive methods, and optimization.</p>
+        </article>
+        <article class="strength">
+          <span class="strength-number">02</span>
+          <h3>Learning</h3>
+          <p>Reinforcement learning and multi-agent systems.</p>
+        </article>
+        <article class="strength">
+          <span class="strength-number">03</span>
+          <h3>Complex dynamics</h3>
+          <p>Modeling and simulation of interconnected dynamical systems.</p>
+        </article>
+        <article class="strength">
+          <span class="strength-number">04</span>
+          <h3>Application depth</h3>
+          <p>Transportation, robotics, and autonomous systems.</p>
+        </article>
+        <article class="strength">
+          <span class="strength-number">05</span>
+          <h3>Research practice</h3>
+          <p>Independent research, experimentation, and technical writing.</p>
+        </article>
+      </div>
     </div>
-  </div>
-</footer>
+  </section>
 
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="assets/js/main.js"></script>
+  <section class="section-soft" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="eyebrow">Main projects</div>
+        <h2 id="projects-title">Selected research</h2>
+        <p>Three projects across swarm robotics and intelligent transportation.</p>
+      </div>
+      <div class="project-grid">
+        <a class="project-card reveal" href="thesis.html">
+          <div class="project-media">
+            <img src="assets/img/conf-photo-swarm.jpg" alt="Quadcopter swarm flying between obstacles.">
+            <span class="project-index">01</span>
+          </div>
+          <div class="project-body">
+            <div class="tag-row">
+              <span class="tag">MSc thesis</span>
+              <span class="tag warm">Swarm Intelligence</span>
+            </div>
+            <h3>Search-based flocking</h3>
+            <p>Lightweight predictive search for smooth 2D and 3D flocking around obstacles, tested in simulation and on real quadcopters.</p>
+            <div class="project-facts">
+              <span>2D and 3D flight</span>
+              <span>under 1 ms onboard</span>
+            </div>
+            <span class="project-link">Open project →</span>
+          </div>
+        </a>
+
+        <a class="project-card reveal" href="flocking.html">
+          <div class="project-media">
+            <img src="assets/img/conf-photo-failure.jpg" alt="Quadcopters flying around failed robots and obstacles.">
+            <span class="project-index">02</span>
+          </div>
+          <div class="project-body">
+            <div class="tag-row">
+              <span class="tag">IROS 2023</span>
+              <span class="tag neutral">Real robots</span>
+            </div>
+            <h3>Fault-tolerant onboard flocking</h3>
+            <p>Decentralized flocking with onboard sensing and computation, including operation when part of the swarm becomes immobilized.</p>
+            <div class="project-facts">
+              <span>40% failure tested</span>
+              <span>no robot communication</span>
+            </div>
+            <span class="project-link">Open project →</span>
+          </div>
+        </a>
+
+        <a class="project-card reveal" href="traffic-control.html">
+          <div class="project-media">
+            <img src="assets/img/traffic-weather-change.png" alt="Side-by-side traffic network visualization comparing adaptive and fixed controller parameters.">
+            <span class="project-index">03</span>
+          </div>
+          <div class="project-body">
+            <div class="tag-row">
+              <span class="tag">Multi-agent RL</span>
+              <span class="tag warm">Traffic control</span>
+            </div>
+            <h3>Adaptive traffic control</h3>
+            <p>Local RL agents tune feedback controllers toward a shared network objective, with decentralized deployment and resilience to local disturbances.</p>
+            <div class="project-facts">
+              <span>global reward</span>
+              <span>local policies</span>
+            </div>
+            <span class="project-link">Open project →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="profile" aria-labelledby="profile-title">
+    <div class="container profile-grid">
+      <div class="profile-copy reveal">
+        <div class="eyebrow">Profile</div>
+        <h2 id="profile-title">Mechanical engineering roots, systems and control focus</h2>
+        <p>I earned my BSc and MSc in Mechanical Engineering from Middle East Technical University. During my master's, I developed predictive control methods for robot swarms. I am now a PhD candidate at the Delft Center for Systems and Control, working on optimization-based and learning-based control for intelligent transportation networks.</p>
+        <div class="page-links">
+          <a class="btn btn-line btn-small" href="https://www.linkedin.com/in/giray-onur-531851129/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-line btn-small" href="https://scholar.google.com/scholar?q=%22Giray+Onur%22+flocking+swarm" target="_blank" rel="noopener">Google Scholar</a>
+        </div>
+      </div>
+      <div class="education-list reveal" aria-label="Education">
+        <div class="education-item">
+          <span class="when">Current</span>
+          <div>
+            <strong>PhD Candidate, Systems and Control</strong>
+            <p>Delft University of Technology</p>
+          </div>
+        </div>
+        <div class="education-item">
+          <span class="when">2023</span>
+          <div>
+            <strong>MSc, Mechanical Engineering</strong>
+            <p>Middle East Technical University</p>
+          </div>
+        </div>
+        <div class="education-item">
+          <span class="when">BSc</span>
+          <div>
+            <strong>Mechanical Engineering</strong>
+            <p>Middle East Technical University</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft" aria-labelledby="publications-title">
+    <div class="container">
+      <div class="section-intro reveal">
+        <div class="eyebrow">Selected publications</div>
+        <h2 id="publications-title">Research behind the projects</h2>
+      </div>
+      <div class="publication-list reveal">
+        <article class="publication">
+          <span class="year">2026</span>
+          <div>
+            <h3>Adaptive Tuning of Parameterized Traffic Controllers via Multi-Agent Reinforcement Learning</h3>
+            <p>G. Önür, A. Dabiri, B. De Schutter. arXiv preprint.</p>
+          </div>
+          <a class="btn btn-line btn-small" href="https://arxiv.org/abs/2512.07417" target="_blank" rel="noopener">Paper</a>
+        </article>
+        <article class="publication">
+          <span class="year">2024</span>
+          <div>
+            <h3>Predictive search model of flocking for quadcopter swarm in the presence of static and dynamic obstacles</h3>
+            <p>G. Önür, A. E. Turgut, E. Şahin. Swarm Intelligence.</p>
+          </div>
+          <a class="btn btn-line btn-small" href="https://doi.org/10.1007/s11721-024-00234-x" target="_blank" rel="noopener">DOI</a>
+        </article>
+        <article class="publication">
+          <span class="year">2023</span>
+          <div>
+            <h3>Onboard Predictive Flocking of Quadcopter Swarm in the Presence of Obstacles and Faulty Robots</h3>
+            <p>G. Önür, M. Şahin, E. E. Keyvan, A. E. Turgut, E. Şahin. IEEE/RSJ IROS.</p>
+          </div>
+          <a class="btn btn-line btn-small" href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">DOI</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <div>
+          <h2>Let’s connect</h2>
+          <p>For research conversations, collaborations, or work around control, learning, transportation, and autonomous systems.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:girayonur@gmail.com">girayonur@gmail.com</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/giray-onur-531851129/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Giray Önür</span>
+      <div class="footer-links">
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/GirayOnur" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:girayonur@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

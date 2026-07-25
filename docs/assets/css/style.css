@@ -828,7 +828,8 @@ footer {
 }
 
 .method-figure {
-  margin-bottom: 22px;
+  max-width: 900px;
+  margin: 0 auto 22px;
 }
 
 .media-grid {

@@ -47,7 +47,7 @@
         <a class="back-link" href="index.html#projects">← All projects</a>
         <div class="eyebrow">MSc thesis · Swarm Intelligence 2024</div>
         <h1>Search-based flocking in 2D and 3D</h1>
-        <p class="lede">A lightweight predictive search model that lets each robot look a few moves ahead, keep the flock together, and avoid obstacles without solving a large online optimization problem.</p>
+        <p class="lede">This project studies a search-based approach to robot flocking. Each robot compares a small set of possible motions over a short horizon, then selects a velocity based on flocking and obstacle-avoidance objectives.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#experiments">Watch experiments</a>
           <a class="btn btn-ghost" href="https://doi.org/10.1007/s11721-024-00234-x" target="_blank" rel="noopener">Journal paper</a>
@@ -64,15 +64,15 @@
     <div class="container metric-grid">
       <div class="metric">
         <strong>2D and 3D</strong>
-        <span>real quadcopter flocking with the same model parameters</span>
+        <span>real quadcopter experiments using the same model parameters</span>
       </div>
       <div class="metric">
         <strong>under 1 ms</strong>
-        <span>onboard velocity computation in the hardest tested setting</span>
+        <span>measured onboard computation time in the largest tested setting</span>
       </div>
       <div class="metric">
         <strong>108 robots</strong>
-        <span>largest swarm used in the related 2D simulation study</span>
+        <span>largest swarm in the related 2D simulation study</span>
       </div>
     </div>
   </section>
@@ -80,15 +80,15 @@
   <section>
     <div class="container story-grid">
       <div class="story-copy reveal">
-        <div class="eyebrow">The idea</div>
-        <h2>Predict enough to move smoothly</h2>
-        <p>Reactive flocking rules can become short-sighted in clutter. Full MPC can be too demanding for small robots. This work sits between them.</p>
-        <p>Each robot builds a small search tree of possible next motions, predicts nearby motion over a short horizon, and scores the options for alignment, spacing, obstacle clearance, and progress.</p>
-        <p>The thesis developed both multi-step and single-step versions. The single-step model made onboard 2D and 3D flight practical on the Crazyflie platform.</p>
+        <div class="eyebrow">Approach</div>
+        <h2>A short search at every step</h2>
+        <p>Reactive flocking rules use only the current state, while a full model predictive controller can be computationally demanding for a small robot. I explored an approach between these two cases.</p>
+        <p>At each step, the robot builds a small tree of possible motions. It predicts the nearby motion over a short horizon and evaluates each option using alignment, spacing, obstacle clearance, and progress.</p>
+        <p>The thesis includes multi-step and single-step versions of the method. I used the single-step version for onboard 2D and 3D experiments with Crazyflie quadcopters.</p>
       </div>
       <figure class="figure-card reveal">
         <img src="assets/img/thesis-flow-single.png" alt="Simulated quadcopter trajectories curving around circular obstacles.">
-        <figcaption><strong>Short-horizon search.</strong> The robots begin steering before reaching an obstacle, then repeat the same small decision problem at the next step.</figcaption>
+        <figcaption><strong>Short-horizon search.</strong> The robots evaluate their next motion repeatedly as they approach and pass the obstacles.</figcaption>
       </figure>
     </div>
   </section>
@@ -97,7 +97,7 @@
     <div class="container">
       <div class="section-intro reveal">
         <div class="eyebrow">Real robot experiments</div>
-        <h2>Two dimensions, then three</h2>
+        <h2>2D and 3D experiments</h2>
         <p>Six Crazyflie quadcopters were tested around physical cylindrical obstacles. In 2D they held a common altitude. In 3D they could also adjust altitude to maintain spacing.</p>
       </div>
       <div class="media-grid">
@@ -112,7 +112,7 @@
           </div>
           <div class="video-copy">
             <strong>2D flocking</strong>
-            <p>Common altitude, onboard velocity computation, and obstacle avoidance.</p>
+            <p>The robots fly at a common altitude and compute their velocity commands onboard.</p>
           </div>
         </article>
         <article class="video-card reveal">
@@ -126,7 +126,7 @@
           </div>
           <div class="video-copy">
             <strong>3D flocking</strong>
-            <p>The same parameters, with altitude available as another direction of motion.</p>
+            <p>The robots use the same model parameters, with vertical motion included in the search.</p>
           </div>
         </article>
       </div>
@@ -136,14 +136,14 @@
   <section class="section-soft">
     <div class="container">
       <div class="section-intro reveal">
-        <div class="eyebrow">Performance</div>
-        <h2>Simulation and hardware told a similar story</h2>
-        <p>In both 2D and 3D tests, the real swarm remained aligned, tracked the intended speed, and kept safe distances from robots and obstacles. The figures compare real experiments in purple with matched simulations in blue.</p>
+        <div class="eyebrow">Results</div>
+        <h2>Comparison with simulation</h2>
+        <p>The 2D and 3D experiments were compared with simulations using the same setup. The plots show alignment, speed, inter-robot distance, and distance to obstacles. Experimental data are shown in purple and simulation data in blue.</p>
       </div>
       <div class="media-grid">
         <figure class="figure-card reveal">
           <img src="assets/img/thesis-2d-results.png" alt="Plots comparing real and simulated 2D flocking trajectories, alignment, speed, spacing, and obstacle distance.">
-          <figcaption><strong>2D results.</strong> Real and simulated trajectories and flocking metrics over the same 20 second run.</figcaption>
+          <figcaption><strong>2D results.</strong> Experimental and simulated trajectories and flocking metrics over the same 20 second run.</figcaption>
         </figure>
         <figure class="figure-card reveal">
           <img src="assets/img/thesis-3d-results.png" alt="Plots comparing real and simulated 3D flocking trajectories, altitude, alignment, speed, spacing, and obstacle distance.">
@@ -156,9 +156,9 @@
   <section>
     <div class="container story-grid wide-media">
       <div class="story-copy reveal">
-        <div class="eyebrow">Onboard implementation</div>
-        <h2>Small enough for the flight controller</h2>
-        <p>For the single-step experiments, the flocking model ran on each Crazyflie’s STM32F405 microcontroller and produced its velocity command onboard.</p>
+        <div class="eyebrow">Implementation</div>
+        <h2>Running the method onboard</h2>
+        <p>In the single-step experiments, the flocking method ran on each Crazyflie’s STM32F405 microcontroller and produced the velocity command onboard.</p>
         <p>In a 20 second hardware-in-the-loop test with the maximum tested number of neighbors and obstacles, every 3D velocity update took less than 1 ms.</p>
         <div class="callout">
           <strong>Experimental boundary:</strong> position data came from Vicon over radio, and contour sensing was emulated onboard. The related multi-step real-robot experiments used central computation.
@@ -166,7 +166,7 @@
       </div>
       <figure class="figure-card reveal">
         <img src="assets/img/thesis-compute-time.png" alt="Plot of onboard computation time remaining below one millisecond for 20 seconds.">
-        <figcaption><strong>Worst tested computation case.</strong> The controller computed each next velocity in less than 1 ms.</figcaption>
+        <figcaption><strong>Computation time.</strong> Each velocity update took less than 1 ms in the largest tested case.</figcaption>
       </figure>
     </div>
   </section>
@@ -174,8 +174,8 @@
   <section class="section-soft">
     <div class="container story-grid">
       <div class="story-copy reveal">
-        <div class="eyebrow">Research outputs</div>
-        <h2>One project, several levels of validation</h2>
+        <div class="eyebrow">Project scope</div>
+        <h2>What the project includes</h2>
         <ul class="plain-list">
           <li>Large-scale simulation and comparison with reactive potential-field flocking.</li>
           <li>Real 2D and 3D flights with onboard single-step search.</li>

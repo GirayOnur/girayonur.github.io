@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adaptive Traffic Control with Multi-Agent RL | Giray Önür</title>
-  <meta name="description" content="Multi-agent reinforcement learning for adaptive tuning of parameterized traffic controllers, with a global training reward, decentralized deployment, changing weather, and resilience to local disturbances.">
+  <meta name="description" content="A project on multi-agent reinforcement learning for tuning parameterized traffic controllers under changing weather and local observation disturbances.">
   <link rel="canonical" href="https://girayonur.github.io/traffic-control.html">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
@@ -46,8 +46,8 @@
       <div>
         <a class="back-link" href="index.html#projects">← All projects</a>
         <div class="eyebrow">Multi-agent reinforcement learning · 2026</div>
-        <h1>Adaptive traffic control with local agents and a shared objective</h1>
-        <p class="lede">A multi-agent RL framework that tunes the parameters of existing feedback controllers. It keeps fast control simple, adapts on a slower time scale, and allows trained agents to operate locally.</p>
+        <h1>Adaptive traffic control with multi-agent reinforcement learning</h1>
+        <p class="lede">This project studies how reinforcement learning can tune the parameters of existing traffic controllers. The agents share a network-level objective during training, while each trained agent uses its own local observations during deployment.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#videos">Watch comparisons</a>
           <a class="btn btn-ghost" href="https://arxiv.org/abs/2512.07417" target="_blank" rel="noopener">Read paper</a>
@@ -67,8 +67,8 @@
         <span>one route-guidance tuner and two ramp-metering tuners</span>
       </div>
       <div class="metric">
-        <strong>1 global reward</strong>
-        <span>shared network objective during decentralized learning</span>
+        <strong>global training reward</strong>
+        <span>based on network performance and control smoothness</span>
       </div>
       <div class="metric">
         <strong>local deployment</strong>
@@ -80,24 +80,24 @@
   <section>
     <div class="container">
       <div class="section-intro reveal">
-        <div class="eyebrow">Architecture</div>
+        <div class="eyebrow">Method</div>
         <h2>Learning tunes the controller, not every control input</h2>
-        <p>The framework separates adaptation from fast feedback control. This reduces the learning problem while keeping the feedback controllers responsive.</p>
+        <p>The framework separates parameter adaptation from the faster feedback-control layer. The RL agents periodically update controller parameters, while the feedback controllers continue to compute the control inputs.</p>
       </div>
       <div class="process-grid reveal">
         <article class="process-step">
-          <span class="step">01 · Shared objective</span>
-          <h3>Cooperate during learning</h3>
+          <span class="step">01 · Training</span>
+          <h3>A shared objective</h3>
           <p>All agents receive the same global reward based on total time spent and control smoothness.</p>
         </article>
         <article class="process-step">
-          <span class="step">02 · Local tuning</span>
-          <h3>Adapt controller parameters</h3>
+          <span class="step">02 · Adaptation</span>
+          <h3>Local parameter updates</h3>
           <p>Each agent uses local observations to tune its route-guidance or ramp-metering controller.</p>
         </article>
         <article class="process-step">
-          <span class="step">03 · Fast feedback</span>
-          <h3>Keep the lower layer reactive</h3>
+          <span class="step">03 · Control</span>
+          <h3>Faster feedback updates</h3>
           <p>The feedback controllers continue computing control inputs more frequently than RL updates.</p>
         </article>
       </div>
@@ -110,11 +110,11 @@
   <section class="section-soft">
     <div class="container story-grid">
       <div class="story-copy reveal">
-        <div class="eyebrow">Changing conditions</div>
-        <h2>Adaptive tuning under a weather shift</h2>
+        <div class="eyebrow">Case study</div>
+        <h2>A change in weather conditions</h2>
         <p>The 5.5 hour multi-class freeway case study changes from good to bad weather after 166 minutes. Weather affects free-flow speed, critical density, and traffic dynamics.</p>
         <p>The multi-agent framework updates controller parameters every 30 minutes while the route-guidance and ramp-metering controllers act at faster rates.</p>
-        <p>Across 100 case-study runs, both adaptive RL approaches improved on fixed parameters and no control. The multi-agent framework performed similarly to centralized single-agent RL.</p>
+        <p>Across 100 case-study runs, both adaptive RL approaches produced lower total time spent than fixed parameters and no control. The multi-agent and centralized single-agent results were similar in this setting.</p>
       </div>
       <figure class="figure-card reveal">
         <img src="assets/img/traffic-training-results.png" alt="Training reward curves and total time spent distributions for multi-agent and single-agent RL.">
@@ -127,7 +127,7 @@
     <div class="container">
       <div class="section-intro reveal">
         <div class="eyebrow">Simulation videos</div>
-        <h2>Two comparisons, one network</h2>
+        <h2>Case-study comparisons</h2>
         <p>The videos replay saved MATLAB case-study states at 300 times real time. They are illustrative matched-seed runs, while the reported paper results aggregate many runs.</p>
       </div>
       <div class="media-grid">
@@ -139,7 +139,7 @@
             </video>
           </div>
           <div class="video-copy">
-            <strong>Effectiveness under changing weather</strong>
+            <strong>Adaptive and fixed parameters</strong>
             <p>Multi-agent adaptive tuning compared with constant controller parameters, with no observation disturbance.</p>
           </div>
         </article>
@@ -151,7 +151,7 @@
             </video>
           </div>
           <div class="video-copy">
-            <strong>Resilience to a local disturbance</strong>
+            <strong>Multi-agent and single-agent tuning</strong>
             <p>Multi-agent and single-agent adaptive tuning at the paper’s maximum observation-noise level.</p>
           </div>
         </article>
@@ -162,12 +162,12 @@
   <section>
     <div class="container story-grid">
       <div class="story-copy reveal">
-        <div class="eyebrow">Robustness</div>
-        <h2>Local disturbance stayed local</h2>
+        <div class="eyebrow">Observation disturbance</div>
+        <h2>Response to noise in one local observation</h2>
         <p>Observation noise was injected only into the route-guidance controller’s input from the 30th minute onward.</p>
-        <p>As the noise level increased, mean total time spent for the multi-agent setting remained nearly constant. The single-agent setting became slower and more variable because the disturbed observation affected one policy that tuned every controller.</p>
+        <p>As the noise level increased, the mean total time spent in the multi-agent setting remained nearly constant. The single-agent setting became slower and more variable because the disturbed observation was an input to the policy that tuned all three controllers.</p>
         <div class="callout warm">
-          At the strongest tested noise level, mean TTS was 7580.8 veh·h for multi-agent RL and 7789.7 veh·h for single-agent RL. Lower is better.
+          At the largest tested noise level, mean TTS was 7580.8 veh·h for multi-agent RL and 7789.7 veh·h for single-agent RL. Lower is better.
         </div>
       </div>
       <div class="result-table-wrap reveal">
@@ -210,8 +210,8 @@
   <section class="section-soft">
     <div class="container story-grid">
       <div class="story-copy reveal">
-        <div class="eyebrow">Research output</div>
-        <h2>Adaptive tuning for coordinated traffic management</h2>
+        <div class="eyebrow">Paper and code</div>
+        <h2>Project material</h2>
         <p>Giray Önür, Azita Dabiri, and Bart De Schutter. The paper, source code, and complete case-study setup are available below.</p>
       </div>
       <div class="page-links reveal">

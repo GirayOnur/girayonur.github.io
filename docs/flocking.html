@@ -46,8 +46,8 @@
       <div>
         <a class="back-link" href="index.html#projects">← All projects</a>
         <div class="eyebrow">IEEE/RSJ IROS 2023</div>
-        <h1>Flocking with onboard sensing, even when robots fail</h1>
-        <p class="lede">A decentralized predictive flocking method for cluttered environments. Each robot senses and computes locally, communicates with no other robot, and can move around teammates that become immobilized.</p>
+        <h1>Onboard flocking with robot failures</h1>
+        <p class="lede">In this project, I studied predictive flocking with local sensing and onboard computation. The robots do not communicate with one another, and the method treats an immobilized robot as part of the surrounding obstacle field.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#experiment">Watch experiment</a>
           <a class="btn btn-ghost" href="https://doi.org/10.1109/IROS55552.2023.10341354" target="_blank" rel="noopener">IROS paper</a>
@@ -63,15 +63,15 @@
     <div class="container metric-grid">
       <div class="metric">
         <strong>5 robots</strong>
-        <span>real quadcopters in the final hardware experiment</span>
+        <span>real quadcopters in the hardware experiment</span>
       </div>
       <div class="metric">
-        <strong>40% failure</strong>
-        <span>highest immobilized robot ratio tested</span>
+        <strong>40% immobilized</strong>
+        <span>largest failure ratio included in the tests</span>
       </div>
       <div class="metric">
         <strong>0 messages</strong>
-        <span>between robots during sensing, planning, and flight</span>
+        <span>exchanged between robots during the experiments</span>
       </div>
     </div>
   </section>
@@ -79,10 +79,10 @@
   <section>
     <div class="container story-grid">
       <div class="story-copy reveal">
-        <div class="eyebrow">How it works</div>
-        <h2>A stopped neighbor becomes an obstacle</h2>
+        <div class="eyebrow">Method</div>
+        <h2>Local sensing and computation</h2>
         <p>Each Tello quadcopter carried a Raspberry Pi Zero 2W and twelve infrared time-of-flight sensors. An Extended Kalman Filter estimated the relative position and velocity of nearby robots from the range and bearing measurements.</p>
-        <p>When a neighbor slowed toward zero, its attraction to the flock was reduced and collision avoidance took over. The remaining robots could leave it behind and continue around it without an explicit fault message.</p>
+        <p>When the estimated velocity of a nearby robot approached zero, its attraction term was reduced and collision avoidance became dominant. This allowed the moving robots to pass it without receiving an explicit fault message.</p>
       </div>
       <figure class="figure-card reveal">
         <img src="assets/img/conf-photo-hardware.jpg" alt="Tello quadcopter fitted with a Raspberry Pi and a circular range and bearing sensor array.">
@@ -94,9 +94,9 @@
   <section class="section-dark" id="experiment">
     <div class="container">
       <div class="section-intro reveal">
-        <div class="eyebrow">Real robot evidence</div>
-        <h2>Five robots, two immobilized</h2>
-        <p>The final experiment used the hardest tested failure ratio. Every functioning robot crossed the finish line without an inter-robot or robot-obstacle collision.</p>
+        <div class="eyebrow">Hardware experiment</div>
+        <h2>Five robots with two immobilized</h2>
+        <p>In this experiment, two of the five robots were stopped during the run. The three moving robots crossed the finish line without a reported inter-robot or robot-obstacle collision.</p>
       </div>
       <article class="video-card reveal">
         <div class="video-block" data-yt="https://www.youtube-nocookie.com/embed/Qwvp4b3WUjs?autoplay=1&rel=0" data-title="Real quadcopter flocking experiment with 40 percent robot failure">
@@ -108,7 +108,7 @@
           </button>
         </div>
         <div class="video-copy">
-          <strong>Real flight test with 40% failure</strong>
+          <strong>Flight test with two immobilized robots</strong>
           <p>All sensing and velocity computation ran onboard. Vicon was used only to record ground-truth performance metrics.</p>
         </div>
       </article>
@@ -118,8 +118,8 @@
   <section class="section-soft">
     <div class="container">
       <div class="section-intro reveal">
-        <div class="eyebrow">Systematic tests</div>
-        <h2>Failure changed the route, not the outcome</h2>
+        <div class="eyebrow">Simulation study</div>
+        <h2>Tests with different swarm sizes and failure ratios</h2>
         <p>Simulation covered swarms of 5 and 25 robots, with 0%, 20%, and 40% of robots immobilized. The experiment was repeated five times for every combination.</p>
       </div>
       <div class="media-grid">
@@ -129,7 +129,7 @@
         </figure>
         <figure class="figure-card reveal">
           <img src="assets/img/conf-chart-completion-time.png" alt="Mission completion time for small and larger swarms across increasing failure ratios.">
-          <figcaption><strong>Completion time.</strong> The 5-robot swarm was barely affected. The 25-robot swarm slowed as failed robots blocked more paths, but every working robot still finished.</figcaption>
+          <figcaption><strong>Completion time.</strong> The effect was small for the 5-robot swarm. Completion time increased for the 25-robot swarm as immobilized robots occupied more of the available space.</figcaption>
         </figure>
       </div>
     </div>
@@ -138,13 +138,13 @@
   <section>
     <div class="container story-grid">
       <div class="story-copy reveal">
-        <div class="eyebrow">What the results show</div>
-        <h2>Resilience without a central fallback</h2>
+        <div class="eyebrow">Results</div>
+        <h2>Main observations</h2>
         <ul class="plain-list">
           <li>Average alignment remained above 0.9 across all tested swarm sizes and failure ratios.</li>
           <li>No inter-robot or robot-obstacle collisions were observed in the reported simulations or hardware experiment.</li>
           <li>The same local rule handled normal neighbors, obstacles, and immobilized robots.</li>
-          <li>Local sensing and computation removed dependence on an inter-robot communication network.</li>
+          <li>The experiments did not require an inter-robot communication network.</li>
         </ul>
       </div>
       <figure class="figure-card reveal">
@@ -157,8 +157,8 @@
   <section class="section-soft">
     <div class="container story-grid">
       <div class="story-copy reveal">
-        <div class="eyebrow">Research output</div>
-        <h2>Onboard predictive flocking</h2>
+        <div class="eyebrow">Paper and code</div>
+        <h2>Project material</h2>
         <p>This project extended the search-based flocking work from the first project with real range and bearing sensing, local state estimation, and explicit tests under robot failures.</p>
       </div>
       <div class="page-links reveal">

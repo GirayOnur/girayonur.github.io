@@ -101,7 +101,7 @@
         <h2>A change in weather conditions</h2>
         <p>The 5.5 hour multi-class freeway case study changes from good to bad weather after 166 minutes. Weather affects free-flow speed, critical density, and traffic dynamics.</p>
         <p>The multi-agent framework updates controller parameters every 30 minutes while the route-guidance and ramp-metering controllers act at faster rates.</p>
-        <p>Across 100 case-study runs, both adaptive RL approaches produced lower total time spent than fixed parameters and no control. The multi-agent and centralized single-agent results were similar in this setting.</p>
+        <p>Across 100 case-study runs, multi-agent RL reduced mean total time spent by 6.3% compared with no control and by 1.5% compared with fixed parameters. Its mean result differed from centralized single-agent RL by 0.5% in this setting.</p>
       </div>
       <figure class="figure-card reveal">
         <img src="assets/img/traffic-training-results.png" alt="Training reward curves and total time spent distributions for multi-agent and single-agent RL.">
@@ -154,42 +154,33 @@
         <p>Observation noise was injected only into the route-guidance controller’s input from the 30th minute onward.</p>
         <p>As the noise level increased, the mean total time spent in the multi-agent setting remained nearly constant. The single-agent setting became slower and more variable because the disturbed observation was an input to the policy that tuned all three controllers.</p>
         <div class="callout warm">
-          At the largest tested noise level, mean TTS was 7580.8 veh·h for multi-agent RL and 7789.7 veh·h for single-agent RL. Lower is better.
+          At the largest tested noise level, multi-agent RL had 2.7% lower mean total time spent than single-agent RL.
         </div>
       </div>
       <div class="result-table-wrap reveal">
         <table class="result-table">
           <thead>
             <tr>
-              <th>Approach</th>
-              <th>Mean TTS</th>
-              <th>Standard deviation</th>
+              <th>Comparison</th>
+              <th>Difference in mean TTS</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Multi-agent RL</strong></td>
-              <td>7544.1 veh·h</td>
-              <td>41.1</td>
+              <td><strong>Multi-agent RL vs no control</strong></td>
+              <td>6.3% lower</td>
             </tr>
             <tr>
-              <td>Single-agent RL</td>
-              <td>7583.1 veh·h</td>
-              <td>38.1</td>
+              <td>Multi-agent RL vs fixed parameters</td>
+              <td>1.5% lower</td>
             </tr>
             <tr>
-              <td>Fixed parameters</td>
-              <td>7656.7 veh·h</td>
-              <td>42.5</td>
-            </tr>
-            <tr>
-              <td>No control</td>
-              <td>8054.3 veh·h</td>
-              <td>36.8</td>
+              <td>Multi-agent RL vs single-agent RL</td>
+              <td>0.5% lower</td>
             </tr>
           </tbody>
         </table>
-        <p class="table-note">Paper results across 100 case-study runs per selected framework. TTS is total time spent by all vehicles.</p>
+        <p class="table-note">Calculated from mean total time spent across 100 case-study runs per framework. Lower total time spent means vehicles spend less time in the network.</p>
       </div>
     </div>
   </section>
@@ -197,9 +188,10 @@
   <section class="section-soft">
     <div class="container story-grid">
       <div class="story-copy reveal">
-        <div class="eyebrow">Paper and code</div>
-        <h2>Project material</h2>
-        <p>Giray Önür, Azita Dabiri, and Bart De Schutter. The paper, source code, and complete case-study setup are available below.</p>
+        <div class="eyebrow">Authors and project material</div>
+        <h2>Paper, code, and case study</h2>
+        <p><strong>Paper authors:</strong> Giray Önür, Azita Dabiri, and Bart De Schutter.</p>
+        <p>The paper, source code, and complete case-study setup are available below.</p>
       </div>
       <div class="page-links reveal">
         <a class="btn btn-line" href="https://arxiv.org/abs/2512.07417" target="_blank" rel="noopener">arXiv paper</a>

@@ -827,6 +827,10 @@ footer {
   color: var(--ink-soft);
 }
 
+.method-figure {
+  margin-bottom: 22px;
+}
+
 .media-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

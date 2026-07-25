@@ -969,6 +969,10 @@ footer {
   background: #fff;
 }
 
+.observation-copy {
+  max-width: 760px;
+}
+
 .result-table {
   width: 100%;
   border-collapse: collapse;
@@ -999,6 +1003,7 @@ footer {
 
 .table-note {
   margin-top: 10px;
+  padding: 0 17px 15px;
   color: var(--muted);
   font-size: 12.5px;
 }

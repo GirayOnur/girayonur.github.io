@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Adaptive Traffic Control with Multi-Agent RL">
   <meta property="og:description" content="Local RL agents cooperate through a global reward and tune feedback controllers for changing traffic conditions.">
-  <meta property="og:image" content="https://girayonur.github.io/assets/img/traffic-weather-change.png">
+  <meta property="og:image" content="https://girayonur.github.io/assets/img/traffic-resilience-60s.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,7 @@
         </div>
       </div>
       <div class="project-hero-media contain">
-        <img src="assets/img/traffic-weather-change.png" alt="Side-by-side simulated freeway networks comparing adaptive tuning with constant controller parameters during bad weather.">
+        <img src="assets/img/traffic-resilience-60s.png" alt="Side-by-side freeway simulation comparing decentralized multi-agent and centralized single-agent adaptive tuning during a sensor failure.">
       </div>
     </div>
   </header>
@@ -84,6 +84,10 @@
         <h2>Learning tunes the controller, not every control input</h2>
         <p>The framework separates parameter adaptation from the faster feedback-control layer. The RL agents periodically update controller parameters, while the feedback controllers continue to compute the control inputs.</p>
       </div>
+      <figure class="figure-card method-figure reveal">
+        <img src="assets/img/traffic-framework.png" alt="Block diagram showing local reinforcement learning agents tuning parameterized controllers connected to a transportation network.">
+        <figcaption><strong>Framework overview.</strong> Each RL agent observes local traffic information and updates the parameters of its corresponding feedback controller.</figcaption>
+      </figure>
       <div class="process-grid reveal">
         <article class="process-step">
           <span class="step">01 · Training</span>

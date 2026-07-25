@@ -970,8 +970,9 @@ footer {
   background: #fff;
 }
 
-.observation-copy {
-  max-width: 760px;
+.section-video {
+  max-width: 900px;
+  margin: 28px auto 0;
 }
 
 .result-table {

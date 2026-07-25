@@ -94,7 +94,7 @@
     </div>
   </section>
 
-  <section class="section-soft">
+  <section class="section-soft" id="videos">
     <div class="container">
       <div class="story-grid">
         <div class="story-copy reveal">
@@ -130,48 +130,24 @@
           <p class="table-note">Calculated from mean total time spent across 100 case-study runs without injected observation noise. Lower total time spent means vehicles spend less time in the network.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section-dark" id="videos">
-    <div class="container">
-      <div class="section-intro reveal">
-        <div class="eyebrow">Simulation videos</div>
-        <h2>Case-study comparisons</h2>
-        <p>The videos replay saved MATLAB case-study states at 300 times real time. They are illustrative matched-seed runs, while the reported paper results aggregate many runs.</p>
-      </div>
-      <div class="media-grid">
-        <article class="video-card reveal">
-          <div class="video-block">
-            <video class="local-video" controls preload="metadata" playsinline poster="assets/img/traffic-weather-change.png">
-              <source src="assets/video/adaptive-vs-fixed.mp4" type="video/mp4">
-              Your browser does not support embedded MP4 video.
-            </video>
-          </div>
-          <div class="video-copy">
-            <strong>Adaptive and fixed parameters</strong>
-            <p>Multi-agent adaptive tuning compared with constant controller parameters, with no observation disturbance.</p>
-          </div>
-        </article>
-        <article class="video-card reveal">
-          <div class="video-block">
-            <video class="local-video" controls preload="metadata" playsinline poster="assets/img/traffic-disturbance.png">
-              <source src="assets/video/multi-vs-single-disturbance.mp4" type="video/mp4">
-              Your browser does not support embedded MP4 video.
-            </video>
-          </div>
-          <div class="video-copy">
-            <strong>Multi-agent and single-agent tuning</strong>
-            <p>Multi-agent and single-agent adaptive tuning at the paper’s maximum observation-noise level.</p>
-          </div>
-        </article>
-      </div>
+      <article class="video-card section-video reveal">
+        <div class="video-block">
+          <video class="local-video" controls preload="metadata" playsinline poster="assets/img/traffic-weather-change.png">
+            <source src="assets/video/adaptive-vs-fixed.mp4" type="video/mp4">
+            Your browser does not support embedded MP4 video.
+          </video>
+        </div>
+        <div class="video-copy">
+          <strong>Adaptive and fixed parameters</strong>
+          <p>Multi-agent adaptive tuning compared with constant controller parameters, with no observation disturbance.</p>
+        </div>
+      </article>
     </div>
   </section>
 
   <section>
-    <div class="container">
-      <div class="story-copy observation-copy reveal">
+    <div class="container story-grid">
+      <div class="story-copy reveal">
         <div class="eyebrow">Observation disturbance</div>
         <h2>Response to noise in one local observation</h2>
         <p>Observation noise was injected only into the route-guidance controller’s input from the 30th minute onward.</p>
@@ -180,6 +156,18 @@
           At the largest tested noise level, multi-agent RL had 2.7% lower mean total time spent than single-agent RL.
         </div>
       </div>
+      <article class="video-card reveal">
+        <div class="video-block">
+          <video class="local-video" controls preload="metadata" playsinline poster="assets/img/traffic-disturbance.png">
+            <source src="assets/video/multi-vs-single-disturbance.mp4" type="video/mp4">
+            Your browser does not support embedded MP4 video.
+          </video>
+        </div>
+        <div class="video-copy">
+          <strong>Multi-agent and single-agent tuning</strong>
+          <p>Multi-agent and single-agent adaptive tuning at the paper’s maximum observation-noise level.</p>
+        </div>
+      </article>
     </div>
   </section>
 

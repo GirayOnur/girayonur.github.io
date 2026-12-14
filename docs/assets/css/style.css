@@ -37,7 +37,7 @@ body {
 
 .page {
   width: 100%;
-  max-width: 740px;
+  max-width: 760px;
   min-height: 100svh;
   margin: 0 auto;
   padding: clamp(2.5rem, 6vh, 4.5rem) 1.5rem;
@@ -74,11 +74,10 @@ body {
 }
 
 .statement {
-  max-width: 46ch;
-  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--muted);
-  text-wrap: balance;
+  white-space: nowrap;
   margin-bottom: 1.4rem;
 }
 
@@ -118,6 +117,7 @@ body {
 
 .video-frame {
   width: 100%;
+  max-width: 720px;
   border-radius: 12px;
   overflow: hidden;
   background: #000;
@@ -131,6 +131,14 @@ body {
   height: auto;
   aspect-ratio: 16 / 9;
   background: #000;
+}
+
+@media (max-width: 720px) {
+  .statement {
+    white-space: normal;
+    text-wrap: balance;
+    font-size: 0.9375rem;
+  }
 }
 
 @media (max-width: 480px) {

@@ -6,6 +6,12 @@
   <title>Predictive Control of Robot Swarms | Giray Önür</title>
   <meta name="description" content="3D flocking on a quadcopter swarm using onboard computation without inter-robot communication.">
   <meta name="theme-color" content="#050608">
+  <link rel="canonical" href="https://girayonur.github.io/icra-flocking.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Predictive Control of Robot Swarms | Giray Önür">
+  <meta property="og:description" content="3D flocking on a quadcopter swarm using onboard computation without inter-robot communication.">
+  <meta property="og:url" content="https://girayonur.github.io/icra-flocking.html">
+  <meta property="og:image" content="https://girayonur.github.io/assets/img/poe2-flocking-arena.jpg">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -663,8 +669,8 @@
             <div class="slide" data-slide="2">
               <img
                 class="arena-artwork"
-                src="assets/img/poe2-flocking-method.jpg?v=16"
-                alt="Close-up illustration of the 3D Predictive Single-step Method among five X-arranged cylindrical obstacles oriented right-to-left towards the window end line, showing one focal quadcopter with seven single-step candidate predicted positions to its left (with the forward-left selected position tinted red), its three closest neighbor quadcopters each with a single bluish predicted position to its left, one farther non-neighbor quadcopter with no prediction, and the two closest neighboring obstacles."
+                src="assets/img/poe2-flocking-method.jpg?v=17"
+                alt="Close-up illustration of the 3D Predictive Single-step Method among five X-arranged cylindrical obstacles oriented right-to-left towards the window end line, showing one focal quadcopter with seven single-step candidate predicted positions to its left (with the upper selected position tinted red), its three closest neighbor quadcopters each with a single bluish predicted position to its left, one farther non-neighbor quadcopter with no prediction, and the two closest neighboring obstacles."
                 width="1344"
                 height="756"
                 draggable="false"
@@ -692,9 +698,9 @@
 
                 <!-- 3. Focal Quadcopter's 7 Predicted Future Positions (all 7 leftward candidates, including the red one) -->
                 <g class="hit-group" data-slide-owner="2" data-item="focal-preds" tabindex="0" role="button" aria-label="Focal Predicted Positions: Candidate future positions evaluated by the focal quadcopter's cost function.">
-                  <polygon class="hit-shape" points="376,348 424,328 450,328 498,346 498,372 454,392 432,392 376,372" />
+                  <polygon class="hit-shape hit-shape--chosen" points="354,348 422,322 454,322 518,344 518,372 456,396 428,396 354,372" />
                   <polygon class="hit-shape" points="496,390 540,368 564,368 604,388 604,412 566,428 544,428 496,412" />
-                  <polygon class="hit-shape hit-shape--chosen" points="256,402 308,380 334,380 386,400 386,426 338,446 314,446 256,426" />
+                  <polygon class="hit-shape" points="256,402 308,380 334,380 386,400 386,426 338,446 314,446 256,426" />
                   <polygon class="hit-shape" points="378,430 426,408 452,408 500,428 500,454 454,476 432,476 378,454" />
                   <polygon class="hit-shape" points="258,478 312,456 338,456 392,476 392,504 344,528 320,528 258,504" />
                   <polygon class="hit-shape" points="376,516 426,494 452,494 500,514 500,540 454,564 432,564 376,540" />
@@ -703,7 +709,7 @@
 
                 <!-- 4. Selected Position (layered on top so hovering the red ghost directly shows its minimal-cost tooltip) -->
                 <g class="hit-group" data-slide-owner="2" data-item="selected-pred" tabindex="0" role="button" aria-label="Selected Position: Predicted position with the minimum cost, selected to determine the focal quadcopter's next control input.">
-                  <polygon class="hit-shape" points="256,402 308,380 334,380 386,400 386,426 338,446 314,446 256,426" />
+                  <polygon class="hit-shape" points="354,348 422,322 454,322 518,344 518,372 456,396 428,396 354,372" />
                 </g>
 
                 <!-- 5. Neighbor Quadcopters (strictly the n = 3 closest quadcopters; the 4th far upper-right robot is excluded) -->

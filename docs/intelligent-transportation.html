@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligent Traffic Signal Control | Giray Önür</title>
+  <meta name="description" content="Intelligent traffic signal control across urban road networks in Berlin, Hanover, and Monaco.">
+  <meta name="theme-color" content="#050608">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050608;
+      --panel: rgba(14, 12, 9, 0.96);
+      --text: #f5dfb0;
+      --gold-muted: #bfa065;
+      --accent-gold: #d6b36a;
+      --accent-gold-bright: #f7e5be;
+      --accent-gold-dim: rgba(214, 179, 106, 0.34);
+      --border: rgba(214, 179, 106, 0.28);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background-image: radial-gradient(900px 460px at 50% 0%, rgba(214, 179, 106, 0.06), transparent 72%);
+    }
+
+    /* Top Bar */
+    .topbar {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--accent-gold-bright);
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--accent-gold-dim);
+      background: rgba(214, 179, 106, 0.07);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn:focus-visible {
+      background: rgba(214, 179, 106, 0.16);
+      border-color: var(--accent-gold);
+      color: #fff8e7;
+      outline: none;
+    }
+
+    .nav-btn--primary {
+      border-color: var(--accent-gold-dim);
+      color: var(--accent-gold-bright);
+      background: rgba(214, 179, 106, 0.08);
+    }
+
+    .nav-btn--primary:hover,
+    .nav-btn--primary:focus-visible {
+      background: rgba(214, 179, 106, 0.16);
+      border-color: var(--accent-gold);
+    }
+
+    /* Main Centered One-Page Content */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0.35rem 1.5rem 1.25rem;
+      width: 100%;
+    }
+
+    .hero {
+      max-width: 960px;
+      margin: 0 auto 0.45rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: "Cinzel", serif;
+      font-weight: 600;
+      font-size: clamp(1.18rem, 2.05vw, 1.75rem);
+      line-height: 1.26;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #fff6df 0%, #e4d2a7 58%, #b39252 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-wrap: balance;
+      margin-bottom: 0.4rem;
+    }
+
+    .stage-hint {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      text-wrap: balance;
+      min-height: 1.1em;
+    }
+
+    /* Stage Wrapper: sizes 16:9 viewport cleanly so everything stays on one screen */
+    .carousel-shell {
+      position: relative;
+      width: min(100%, 1080px, calc((100svh - 200px) * 16 / 9));
+      min-width: min(100%, 320px);
+      margin: 0 auto;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      margin-bottom: 0.55rem;
+    }
+
+    .stage-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Shared 16:9 Frame for exact 1:1 coordinate mapping between 3840x2160 image and 3840x2160 SVG */
+    .viewport-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(214, 179, 106, 0.3);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.92),
+        0 22px 60px rgba(0, 0, 0, 0.88);
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .arena-artwork {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      background: #000;
+    }
+
+    .slide-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .arena-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: inset 0 0 55px 10px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Interactive SVG Hit-Map */
+    .arena-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+    }
+
+    .hit-group {
+      cursor: pointer;
+    }
+
+    .hit-shape {
+      fill: rgba(255, 138, 72, 0);
+      stroke: rgba(255, 163, 102, 0);
+      stroke-width: 4.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      pointer-events: all;
+      transition: fill 0.18s ease, stroke 0.18s ease, filter 0.18s ease;
+    }
+
+    .hit-pad--tiny {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 10;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      pointer-events: all;
+    }
+
+    /* Unified Distinctive Orange Inventory Glow Across All Categories */
+    .hit-group.is-active .hit-shape,
+    .hit-group:hover .hit-shape {
+      fill: rgba(255, 138, 72, 0.24);
+      stroke: #ffa366;
+      filter: drop-shadow(0 0 11px rgba(255, 132, 60, 0.92));
+    }
+
+    .hit-group[data-item="cyclists"] .hit-shape,
+    .hit-group[data-item="pedestrians"] .hit-shape {
+      stroke-width: 6.2;
+    }
+
+    .hit-group[data-item="cyclists"].is-active .hit-shape,
+    .hit-group[data-item="cyclists"]:hover .hit-shape,
+    .hit-group[data-item="pedestrians"].is-active .hit-shape,
+    .hit-group[data-item="pedestrians"]:hover .hit-shape {
+      fill: rgba(255, 138, 72, 0.28);
+      stroke: #ffad75;
+      filter: drop-shadow(0 0 15px rgba(255, 132, 60, 0.98));
+    }
+
+    /* Path of Exile–Inspired Dark-Gold Carousel Arrow Controls */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 10;
+      width: 46px;
+      height: 46px;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--accent-gold-bright);
+      background: radial-gradient(circle at 50% 50%, rgba(28, 23, 16, 0.96), rgba(9, 8, 7, 0.98));
+      border: 1px solid #7d6134;
+      box-shadow:
+        0 0 0 1px #000,
+        inset 0 0 0 1px rgba(245, 223, 176, 0.12),
+        0 10px 26px rgba(0, 0, 0, 0.85);
+      border-radius: 50%;
+      transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .carousel-arrow--prev {
+      left: -23px;
+    }
+
+    .carousel-arrow--next {
+      right: -23px;
+    }
+
+    .carousel-arrow:hover,
+    .carousel-arrow:focus-visible {
+      border-color: #ebc97e;
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.07);
+      box-shadow:
+        0 0 0 1px #000,
+        0 0 18px rgba(214, 179, 106, 0.42),
+        0 12px 28px rgba(0, 0, 0, 0.9);
+      outline: none;
+    }
+
+    .carousel-arrow[hidden] {
+      display: none;
+    }
+
+    .carousel-arrow svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom Controls: Slide Pips */
+    .stage-footer {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .carousel-pips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pip-btn {
+      background: none;
+      border: none;
+      padding: 0.3rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      color: var(--gold-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 0.18s ease;
+    }
+
+    .pip-diamond {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      border: 1px solid #8a6c39;
+      background: #14110c;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pip-btn:hover,
+    .pip-btn.is-active {
+      color: var(--accent-gold-bright);
+    }
+
+    .pip-btn.is-active .pip-diamond {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold-bright);
+      box-shadow: 0 0 8px rgba(214, 179, 106, 0.65);
+    }
+
+    .equipment-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .equipment-bar[hidden] {
+      display: none;
+    }
+
+    .equip-pill {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #dfc387;
+      background: rgba(214, 179, 106, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.34rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .equip-pill:hover,
+    .equip-pill.is-active {
+      color: #fff4df;
+      border-color: #ffa366;
+      background: rgba(255, 138, 72, 0.16);
+    }
+
+    /* Brief, Crisp Inventory-Style Floating Tooltip */
+    .tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      max-width: min(355px, calc(100vw - 24px));
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.12s ease, visibility 0.12s ease;
+      background: var(--panel);
+      border: 1px solid #8a6c39;
+      border-radius: 6px;
+      box-shadow:
+        0 0 0 1px #000,
+        0 14px 36px rgba(0, 0, 0, 0.92);
+      overflow: hidden;
+    }
+
+    .tooltip.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .tooltip__header {
+      padding: 0.38rem 0.8rem;
+      background: linear-gradient(90deg, rgba(138, 108, 57, 0.28), rgba(138, 108, 57, 0.12));
+      border-bottom: 1px solid rgba(214, 179, 106, 0.25);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #ebd094;
+    }
+
+    .tooltip__text {
+      padding: 0.6rem 0.85rem 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.42;
+      color: var(--accent-gold-bright);
+    }
+
+    @media (max-width: 780px) {
+      .main-stage {
+        padding: 0.5rem 1rem 1.25rem;
+      }
+
+      .carousel-arrow {
+        width: 38px;
+        height: 38px;
+      }
+
+      .carousel-arrow--prev {
+        left: 8px;
+      }
+
+      .carousel-arrow--next {
+        right: 8px;
+      }
+
+      .tooltip.is-pinned-mobile {
+        left: 50% !important;
+        top: auto !important;
+        bottom: 14px !important;
+        transform: translateX(-50%) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Navigation">
+    <a class="nav-btn" href="index.html">← Home</a>
+  </nav>
+
+  <main class="main-stage">
+    <header class="hero">
+      <h1>Intelligent Traffic Signal Control</h1>
+      <p class="stage-hint" id="stageHint">Intelligent traffic signal control across urban road networks in Berlin, Hanover, and Monaco.</p>
+    </header>
+
+    <section class="carousel-shell" aria-label="Multi-city traffic video and interactive urban mobility overview">
+      <div class="stage-header">
+        <!-- Slide 2 Quick-Inspect Inventory Menu -->
+        <div class="equipment-bar" data-bar-slide="1" role="toolbar" aria-label="Inspect urban traffic participants and infrastructure" hidden>
+          <button class="equip-pill" type="button" data-pill="buses">Buses</button>
+          <button class="equip-pill" type="button" data-pill="cars">Cars</button>
+          <button class="equip-pill" type="button" data-pill="cyclists">Cyclists</button>
+          <button class="equip-pill" type="button" data-pill="pedestrians">Pedestrians</button>
+          <button class="equip-pill" type="button" data-pill="other-motorized">Other Motorized Vehicles</button>
+          <button class="equip-pill" type="button" data-pill="traffic-lights">Intelligent Traffic Lights</button>
+        </div>
+      </div>
+
+      <div class="stage-row">
+        <button
+          class="carousel-arrow carousel-arrow--prev"
+          id="prevBtn"
+          type="button"
+          aria-label="Previous slide"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="viewport-frame" id="viewportFrame">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 1: Multi-City Intelligent Transportation Video -->
+            <div class="slide" data-slide="0">
+              <video
+                class="slide-video"
+                id="showcaseVideo"
+                src="assets/video/intelligent_transportation.mp4?v=5"
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                preload="auto"
+              ></video>
+            </div>
+
+            <!-- Slide 2: Three-City Vertical-Stripe Interactive Inventory Figure (Berlin | Hanover | Monaco) -->
+            <div class="slide" data-slide="1">
+              <img
+                class="arena-artwork"
+                src="assets/img/poe2-transportation-triptych.jpg?v=5"
+                alt="4K realistic three-stripe vertical overview across Berlin (city bus, passenger cars, overhead cantilever traffic-light signal heads), Hanover (cyclists on red cycle tracks and crossings, passenger cars, cantilever and cycle-track traffic lights), and Monaco (other motorized vehicles such as a solo cruising motorcycle and white delivery truck, passenger car, pedestrians crossing a zebra crosswalk and walking along sidewalks, and traffic-light signal heads)."
+                width="3840"
+                height="2160"
+                draggable="false"
+              >
+              <div class="arena-vignette" aria-hidden="true"></div>
+
+              <svg
+                class="arena-svg"
+                viewBox="0 0 3840 2160"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="group"
+                aria-label="Interactive multi-city urban traffic inventory"
+              >
+                <g class="hit-group" data-slide-owner="1" data-item="traffic-lights" tabindex="0" role="button" aria-label="Intelligent Traffic Lights: Intelligent traffic lights accounting for all transport modes to serve passengers and road users equitably while reducing congestion.">
+                  <polygon class="hit-pad--tiny" points="1005,151 1016,154 1009,237 1014,238 1013,271 985,270 985,237 998,237 1002,208 982,207 983,178 1003,179" />
+                  <polygon class="hit-shape" points="1005,151 1016,154 1009,237 1014,238 1013,271 985,270 985,237 998,237 1002,208 982,207 983,178 1003,179" />
+                  <polygon class="hit-pad--tiny" points="993,306 1024,306 1026,324 1066,363 1060,370 1018,337 993,337" />
+                  <polygon class="hit-shape" points="993,306 1024,306 1026,324 1066,363 1060,370 1018,337 993,337" />
+                  <polygon class="hit-pad--tiny" points="568,837 657,822 657,799 683,799 683,818 721,812 721,804 747,804 747,838 721,838 721,822 570,846" />
+                  <polygon class="hit-shape" points="568,837 657,822 657,799 683,799 683,818 721,812 721,804 747,804 747,838 721,838 721,822 570,846" />
+                  <polygon class="hit-pad--tiny" points="813,801 840,801 840,816 850,819 849,826 840,824 840,836 813,836" />
+                  <polygon class="hit-shape" points="813,801 840,801 840,816 850,819 849,826 840,824 840,836 813,836" />
+                  <polygon class="hit-pad--tiny" points="918,816 945,816 945,843 992,864 989,872 943,852 918,852" />
+                  <polygon class="hit-shape" points="918,816 945,816 945,843 992,864 989,872 943,852 918,852" />
+                  <polygon class="hit-pad--tiny" points="1804,352 1811,349 1887,390 1905,391 1904,426 1877,424 1878,398 1802,359" />
+                  <polygon class="hit-shape" points="1804,352 1811,349 1887,390 1905,391 1904,426 1877,424 1878,398 1802,359" />
+                  <polygon class="hit-pad--tiny" points="1785,423 1809,426 1810,411 1828,412 1827,439 1808,438 1808,433 1784,430" />
+                  <polygon class="hit-shape" points="1785,423 1809,426 1810,411 1828,412 1827,439 1808,438 1808,433 1784,430" />
+                  <polygon class="hit-pad--tiny" points="2015,417 2042,418 2042,436 2100,427 2101,436 2042,446 2041,453 2015,452" />
+                  <polygon class="hit-shape" points="2015,417 2042,418 2042,436 2100,427 2101,436 2042,446 2041,453 2015,452" />
+                  <polygon class="hit-pad--tiny" points="1638,622 1647,624 1642,682 1621,681 1622,656 1633,656" />
+                  <polygon class="hit-shape" points="1638,622 1647,624 1642,682 1621,681 1622,656 1633,656" />
+                  <polygon class="hit-pad--tiny" points="2495,720 2504,722 2501,756 2508,757 2507,784 2482,783 2483,756 2490,756" />
+                  <polygon class="hit-shape" points="2495,720 2504,722 2501,756 2508,757 2507,784 2482,783 2483,756 2490,756" />
+                  <polygon class="hit-pad--tiny" points="2442,1214 2451,1219 2430,1260 2398,1257 2400,1229 2429,1232 2432,1236" />
+                  <polygon class="hit-shape" points="2442,1214 2451,1219 2430,1260 2398,1257 2400,1229 2429,1232 2432,1236" />
+                  <polygon class="hit-pad--tiny" points="2399,1336 2408,1340 2393,1368 2395,1399 2361,1397 2363,1365 2383,1365" />
+                  <polygon class="hit-shape" points="2399,1336 2408,1340 2393,1368 2395,1399 2361,1397 2363,1365 2383,1365" />
+                  <polygon class="hit-pad--tiny" points="2363,1493 2397,1495 2396,1526 2387,1527 2404,1563 2395,1567 2377,1527 2362,1526" />
+                  <polygon class="hit-shape" points="2363,1493 2397,1495 2396,1526 2387,1527 2404,1563 2395,1567 2377,1527 2362,1526" />
+                  <polygon class="hit-pad--tiny" points="1453,1896 1463,1894 1481,1961 1494,1962 1493,1994 1454,1993 1455,1961 1471,1961" />
+                  <polygon class="hit-shape" points="1453,1896 1463,1894 1481,1961 1494,1962 1493,1994 1454,1993 1455,1961 1471,1961" />
+                  <polygon class="hit-pad--tiny" points="2669,23 2692,23 2692,55 2669,55" />
+                  <polygon class="hit-shape" points="2669,23 2692,23 2692,55 2669,55" />
+                  <polygon class="hit-pad--tiny" points="2562,143 2582,144 2581,180 2562,180" />
+                  <polygon class="hit-shape" points="2562,143 2582,144 2581,180 2562,180" />
+                  <polygon class="hit-pad--tiny" points="2585,202 2629,205 2628,240 2595,239 2562,263 2562,250 2584,235" />
+                  <polygon class="hit-shape" points="2585,202 2629,205 2628,240 2595,239 2562,263 2562,250 2584,235" />
+                  <polygon class="hit-pad--tiny" points="2630,269 2654,269 2654,299 2630,299" />
+                  <polygon class="hit-shape" points="2630,269 2654,269 2654,299 2630,299" />
+                  <polygon class="hit-pad--tiny" points="2620,360 2646,360 2646,387 2620,387" />
+                  <polygon class="hit-shape" points="2620,360 2646,360 2646,387 2620,387" />
+                  <polygon class="hit-pad--tiny" points="2745,371 2782,393 2775,406 2795,428 2806,411 2841,433 2826,464 2852,495 2843,503 2763,416 2754,429 2729,411" />
+                  <polygon class="hit-shape" points="2745,371 2782,393 2775,406 2795,428 2806,411 2841,433 2826,464 2852,495 2843,503 2763,416 2754,429 2729,411" />
+                  <polygon class="hit-pad--tiny" points="2841,414 2874,415 2873,446 2840,445" />
+                  <polygon class="hit-shape" points="2841,414 2874,415 2873,446 2840,445" />
+                  <polygon class="hit-pad--tiny" points="2962,54 2985,54 2985,85 2962,85" />
+                  <polygon class="hit-shape" points="2962,54 2985,54 2985,85 2962,85" />
+                  <polygon class="hit-pad--tiny" points="3043,59 3054,66 3003,155 3019,156 3018,190 2971,189 2972,154 2990,154 3010,121 2979,120 2980,88 3026,90 3026,95" />
+                  <polygon class="hit-shape" points="3043,59 3054,66 3003,155 3019,156 3018,190 2971,189 2972,154 2990,154 3010,121 2979,120 2980,88 3026,90 3026,95" />
+                  <polygon class="hit-pad--tiny" points="3022,291 3045,291 3045,324 3022,324" />
+                  <polygon class="hit-shape" points="3022,291 3045,291 3045,324 3022,324" />
+                  <polygon class="hit-pad--tiny" points="3653,148 3677,148 3677,180 3653,180" />
+                  <polygon class="hit-shape" points="3653,148 3677,148 3677,180 3653,180" />
+                  <polygon class="hit-pad--tiny" points="3639,280 3690,282 3689,315 3662,315 3646,345 3636,340 3650,314 3638,313" />
+                  <polygon class="hit-shape" points="3639,280 3690,282 3689,315 3662,315 3646,345 3636,340 3650,314 3638,313" />
+                  <polygon class="hit-pad--tiny" points="3612,395 3633,360 3631,347 3659,348 3658,379 3636,378 3622,402" />
+                  <polygon class="hit-shape" points="3612,395 3633,360 3631,347 3659,348 3658,379 3636,378 3622,402" />
+                  <polygon class="hit-pad--tiny" points="3693,383 3714,383 3714,414 3693,414" />
+                  <polygon class="hit-shape" points="3693,383 3714,383 3714,414 3693,414" />
+                  <polygon class="hit-pad--tiny" points="3676,494 3703,494 3703,524 3676,524" />
+                  <polygon class="hit-shape" points="3676,494 3703,494 3703,524 3676,524" />
+                </g>
+
+                <g class="hit-group" data-slide-owner="1" data-item="cars" tabindex="0" role="button" aria-label="Cars: Low-occupancy private vehicles traveling along flexible routes.">
+                  <polygon class="hit-shape" points="205,294 218,281 231,278 258,292 317,329 322,342 316,360 303,374 289,376 228,342 203,324 200,311" />
+                  <polygon class="hit-shape" points="161,688 146,698 132,699 108,681 57,635 55,621 63,605 79,593 93,594 146,637 167,658 169,671" />
+                  <polygon class="hit-shape" points="699,736 681,740 668,735 653,709 625,646 628,632 643,620 662,616 674,622 706,683 717,711 713,724" />
+                  <polygon class="hit-shape" points="1051,217 1050,198 1058,187 1086,177 1153,161 1166,167 1175,183 1176,202 1167,214 1101,233 1072,239 1060,233" />
+                  <polygon class="hit-shape" points="1070,300 1069,281 1077,270 1105,260 1172,244 1185,250 1194,266 1195,285 1186,297 1120,316 1091,322 1079,316" />
+                  <polygon class="hit-shape" points="1218,157 1279,139 1279,192 1230,206 1215,186 1212,171" />
+                  <polygon class="hit-shape" points="726,943 744,948 753,958 753,988 748,1056 739,1067 720,1070 702,1065 694,1054 695,985 698,956 708,946" />
+                  <polygon class="hit-shape" points="703,1270 721,1275 730,1285 730,1315 725,1383 716,1394 697,1397 679,1392 671,1381 672,1312 675,1283 685,1273" />
+                  <polygon class="hit-shape" points="683,1554 701,1559 710,1569 710,1599 705,1667 696,1678 677,1681 659,1676 651,1665 652,1596 655,1567 665,1557" />
+                  <polygon class="hit-shape" points="664,1791 682,1796 691,1806 691,1836 686,1904 677,1915 658,1918 640,1913 632,1902 633,1833 636,1804 646,1794" />
+                  <polygon class="hit-shape" points="2424,236 2407,228 2401,216 2407,183 2427,111 2438,102 2457,103 2475,112 2481,124 2465,197 2455,229 2443,237" />
+                  <polygon class="hit-shape" points="1936,463 1918,456 1910,445 1913,411 1925,335 1936,325 1955,324 1974,331 1981,343 1972,419 1966,453 1955,462" />
+                  <polygon class="hit-shape" points="1444,1002 1435,1018 1422,1025 1388,1016 1312,992 1304,980 1306,960 1315,943 1329,938 1405,959 1439,971 1445,983" />
+                  <polygon class="hit-shape" points="1556,1113 1547,1129 1534,1136 1500,1127 1424,1103 1416,1091 1418,1071 1427,1054 1441,1049 1517,1070 1551,1082 1557,1094" />
+                  <polygon class="hit-shape" points="1596,1244 1587,1260 1575,1267 1540,1258 1463,1234 1455,1222 1457,1202 1466,1185 1479,1180 1557,1200 1590,1213 1597,1225" />
+                  <polygon class="hit-shape" points="1938,1154 1929,1170 1916,1177 1882,1168 1806,1144 1798,1132 1800,1112 1809,1095 1823,1090 1899,1111 1933,1123 1939,1135" />
+                  <polygon class="hit-shape" points="2330,1274 2339,1259 2351,1254 2383,1261 2456,1284 2464,1295 2463,1313 2454,1328 2441,1333 2368,1314 2336,1303 2329,1292" />
+                  <polygon class="hit-shape" points="2187,1326 2196,1310 2208,1303 2242,1311 2314,1334 2322,1346 2321,1366 2312,1383 2299,1388 2225,1369 2193,1357 2186,1345" />
+                  <polygon class="hit-shape" points="2173,1419 2182,1403 2194,1396 2228,1404 2301,1427 2309,1439 2308,1459 2299,1476 2286,1481 2211,1462 2179,1450 2172,1438" />
+                  <polygon class="hit-shape" points="1435,1972 1426,1988 1414,1995 1379,1987 1305,1964 1297,1952 1298,1932 1307,1915 1320,1910 1396,1929 1429,1941 1436,1953" />
+                  <polygon class="hit-shape" points="3231,1553 3216,1539 3212,1525 3230,1490 3276,1418 3290,1413 3310,1420 3326,1434 3329,1449 3286,1524 3264,1556 3250,1560" />
+                </g>
+
+                <g class="hit-group" data-slide-owner="1" data-item="buses" tabindex="0" role="button" aria-label="Buses: High-occupancy public transit vehicles following fixed schedules with regular stops.">
+                  <polygon class="hit-shape" points="1000,594 1012,592 1060,622 1062,634 910,878 898,882 850,852 848,840" />
+                </g>
+
+                <g class="hit-group" data-slide-owner="1" data-item="other-motorized" tabindex="0" role="button" aria-label="Other Motorized Vehicles: Delivery trucks, motorcycles, and service vehicles with distinct sizes and dynamics.">
+                  <polygon class="hit-pad--tiny" points="3132,164 3126,159 3124,149 3129,141 3136,137 3181,142 3227,149 3233,154 3235,164 3230,172 3223,176 3178,171" />
+                  <polygon class="hit-shape" points="3132,164 3126,159 3124,149 3129,141 3136,137 3181,142 3227,149 3233,154 3235,164 3230,172 3223,176 3178,171" />
+                  <polygon class="hit-shape" points="3290,1842 3313,1859 3317,1871 3295,1909 3296,1914 3211,2062 3203,2064 3141,2028 3139,2020 3224,1872 3229,1871 3251,1833 3263,1830" />
+                </g>
+
+                <g class="hit-group" data-slide-owner="1" data-item="cyclists" tabindex="0" role="button" aria-label="Cyclists: Cyclists traveling along dedicated cycle lanes and bike crossings at intersections.">
+                  <polygon class="hit-pad--tiny" points="2371,242 2365,249 2353,251 2342,246 2338,238 2341,205 2346,173 2352,166 2364,164 2375,169 2379,177 2376,210" />
+                  <polygon class="hit-shape" points="2371,242 2365,249 2353,251 2342,246 2338,238 2341,205 2346,173 2352,166 2364,164 2375,169 2379,177 2376,210" />
+                  <polygon class="hit-pad--tiny" points="2252,628 2244,633 2232,633 2222,625 2219,616 2230,584 2242,553 2250,548 2262,548 2272,556 2275,565 2264,597" />
+                  <polygon class="hit-shape" points="2252,628 2244,633 2232,633 2222,625 2219,616 2230,584 2242,553 2250,548 2262,548 2272,556 2275,565 2264,597" />
+                  <polygon class="hit-pad--tiny" points="2077,778 2068,777 2059,768 2057,756 2061,748 2091,731 2122,716 2131,717 2140,726 2142,738 2138,746 2108,763" />
+                  <polygon class="hit-shape" points="2077,778 2068,777 2059,768 2057,756 2061,748 2091,731 2122,716 2131,717 2140,726 2142,738 2138,746 2108,763" />
+                  <polygon class="hit-pad--tiny" points="1869,794 1861,788 1858,776 1862,765 1870,759 1905,760 1940,762 1948,768 1951,780 1947,791 1939,797 1904,796" />
+                  <polygon class="hit-shape" points="1869,794 1861,788 1858,776 1862,765 1870,759 1905,760 1940,762 1948,768 1951,780 1947,791 1939,797 1904,796" />
+                  <polygon class="hit-pad--tiny" points="1919,862 1912,856 1910,844 1915,834 1923,829 1954,832 1985,836 1992,842 1994,854 1989,864 1981,869 1950,866" />
+                  <polygon class="hit-shape" points="1919,862 1912,856 1910,844 1915,834 1923,829 1954,832 1985,836 1992,842 1994,854 1989,864 1981,869 1950,866" />
+                  <polygon class="hit-pad--tiny" points="2011,873 2004,867 2002,855 2007,845 2015,840 2046,843 2077,847 2084,853 2086,865 2081,875 2073,880 2042,877" />
+                  <polygon class="hit-shape" points="2011,873 2004,867 2002,855 2007,845 2015,840 2046,843 2077,847 2084,853 2086,865 2081,875 2073,880 2042,877" />
+                  <polygon class="hit-pad--tiny" points="2124,886 2117,879 2114,867 2119,856 2128,851 2161,854 2195,858 2202,865 2205,877 2200,888 2191,893 2158,890" />
+                  <polygon class="hit-shape" points="2124,886 2117,879 2114,867 2119,856 2128,851 2161,854 2195,858 2202,865 2205,877 2200,888 2191,893 2158,890" />
+                  <polygon class="hit-pad--tiny" points="2280,904 2273,897 2270,885 2275,874 2284,869 2318,873 2351,877 2358,884 2361,896 2356,907 2347,912 2313,908" />
+                  <polygon class="hit-shape" points="2280,904 2273,897 2270,885 2275,874 2284,869 2318,873 2351,877 2358,884 2361,896 2356,907 2347,912 2313,908" />
+                </g>
+
+                <g class="hit-group" data-slide-owner="1" data-item="pedestrians" tabindex="0" role="button" aria-label="Pedestrians: People walking along sidewalks, crossing at signalized crosswalks, and waiting at public transit stops.">
+                  <polygon class="hit-pad--tiny" points="3709,352 3706,361 3699,368 3690,371 3680,370 3672,365 3667,356 3667,346 3670,337 3677,330 3686,327 3696,328 3704,333 3709,342" />
+                  <polygon class="hit-shape" points="3709,352 3706,361 3699,368 3690,371 3680,370 3672,365 3667,356 3667,346 3670,337 3677,330 3686,327 3696,328 3704,333 3709,342" />
+                  <polygon class="hit-pad--tiny" points="3684,422 3681,431 3673,438 3662,441 3652,439 3643,434 3637,425 3636,416 3639,407 3647,400 3658,397 3668,399 3677,404 3683,413" />
+                  <polygon class="hit-shape" points="3684,422 3681,431 3673,438 3662,441 3652,439 3643,434 3637,425 3636,416 3639,407 3647,400 3658,397 3668,399 3677,404 3683,413" />
+                  <circle class="hit-pad--tiny" cx="3430" cy="926" r="32" />
+                  <circle class="hit-shape" cx="3430" cy="926" r="26" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="carousel-arrow carousel-arrow--next"
+          id="nextBtn"
+          type="button"
+          aria-label="Next slide"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="stage-footer">
+        <div class="carousel-pips" role="tablist" aria-label="Slides">
+          <button class="pip-btn is-active" type="button" role="tab" aria-selected="true" data-go-slide="0">
+            <span class="pip-diamond" aria-hidden="true"></span>
+            <span>Traffic Showcase</span>
+          </button>
+          <button class="pip-btn" type="button" role="tab" aria-selected="false" data-go-slide="1">
+            <span class="pip-diamond" aria-hidden="true"></span>
+            <span>Interactive Overview</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="tooltip" id="tooltip" role="status" aria-live="polite">
+    <div class="tooltip__header" id="ttHeader"></div>
+    <div class="tooltip__text" id="ttText"></div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var ITEMS = {
+        buses: {
+          slide: 1,
+          header: "Buses",
+          text: "High-occupancy public transit vehicles following fixed schedules with regular stops."
+        },
+        cars: {
+          slide: 1,
+          header: "Cars",
+          text: "Low-occupancy private vehicles traveling along flexible routes."
+        },
+        cyclists: {
+          slide: 1,
+          header: "Cyclists",
+          text: "Cyclists traveling along dedicated cycle lanes and bike crossings at intersections."
+        },
+        pedestrians: {
+          slide: 1,
+          header: "Pedestrians",
+          text: "People walking along sidewalks, crossing at signalized crosswalks, and waiting at public transit stops."
+        },
+        "other-motorized": {
+          slide: 1,
+          header: "Other Motorized Vehicles",
+          text: "Delivery trucks, motorcycles, and service vehicles with distinct sizes and dynamics."
+        },
+        "traffic-lights": {
+          slide: 1,
+          header: "Intelligent Traffic Lights",
+          text: "Intelligent traffic lights accounting for all transport modes to serve passengers and road users equitably while reducing congestion."
+        }
+      };
+
+      var SLIDE_HINTS = [
+        "Intelligent traffic signal control across urban road networks in Berlin, Hanover, and Monaco.",
+        "Intelligent traffic signal control across urban road networks in Berlin, Hanover, and Monaco."
+      ];
+
+      var tooltip = document.getElementById("tooltip");
+      var ttHeader = document.getElementById("ttHeader");
+      var ttText = document.getElementById("ttText");
+      var viewportFrame = document.getElementById("viewportFrame");
+      var track = document.getElementById("carouselTrack");
+      var slides = track.querySelectorAll(".slide");
+      var prevBtn = document.getElementById("prevBtn");
+      var nextBtn = document.getElementById("nextBtn");
+      var pipBtns = document.querySelectorAll("[data-go-slide]");
+      var equipBars = document.querySelectorAll("[data-bar-slide]");
+      var stageHint = document.getElementById("stageHint");
+      var video = document.getElementById("showcaseVideo");
+      var groups = document.querySelectorAll(".hit-group");
+      var pills = document.querySelectorAll(".equip-pill");
+
+      var currentSlide = 0;
+      var activeKey = null;
+
+      function setActiveState(key) {
+        if (key && ITEMS[key] && ITEMS[key].slide !== currentSlide) {
+          key = null;
+        }
+        activeKey = key;
+        groups.forEach(function (g) {
+          g.classList.toggle("is-active", g.getAttribute("data-item") === key);
+        });
+        pills.forEach(function (p) {
+          p.classList.toggle("is-active", p.getAttribute("data-pill") === key);
+        });
+        if (key && ITEMS[key]) {
+          ttHeader.textContent = ITEMS[key].header;
+          ttText.textContent = ITEMS[key].text;
+          tooltip.classList.add("is-visible");
+        } else {
+          tooltip.classList.remove("is-visible");
+          tooltip.classList.remove("is-pinned-mobile");
+        }
+      }
+
+      function goToSlide(idx) {
+        var maxIdx = slides.length - 1;
+        var next = Math.max(0, Math.min(maxIdx, idx));
+        if (next === currentSlide && track.style.transform) return;
+
+        currentSlide = next;
+        setActiveState(null);
+        track.style.transform = "translate3d(-" + (currentSlide * 100) + "%, 0, 0)";
+
+        prevBtn.hidden = currentSlide === 0;
+        nextBtn.hidden = currentSlide === maxIdx;
+
+        pipBtns.forEach(function (btn) {
+          var isMatch = Number(btn.getAttribute("data-go-slide")) === currentSlide;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+
+        equipBars.forEach(function (bar) {
+          bar.hidden = Number(bar.getAttribute("data-bar-slide")) !== currentSlide;
+        });
+
+        stageHint.textContent = SLIDE_HINTS[currentSlide] || "";
+
+        if (video) {
+          if (currentSlide === 0) {
+            var playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(function () {});
+            }
+          } else {
+            video.pause();
+          }
+        }
+      }
+
+      prevBtn.addEventListener("click", function () {
+        goToSlide(currentSlide - 1);
+      });
+
+      nextBtn.addEventListener("click", function () {
+        goToSlide(currentSlide + 1);
+      });
+
+      pipBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          goToSlide(Number(btn.getAttribute("data-go-slide")));
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") {
+          goToSlide(currentSlide + 1);
+        } else if (e.key === "ArrowLeft") {
+          goToSlide(currentSlide - 1);
+        }
+      });
+
+      /* Horizontal swipe support on touch & trackpad */
+      var touchStartX = null;
+      var touchStartY = null;
+
+      viewportFrame.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      viewportFrame.addEventListener("touchend", function (e) {
+        if (touchStartX === null || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+      }, { passive: true });
+
+      var lastWheelNav = 0;
+      viewportFrame.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaX) > 36 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.6) {
+          var now = Date.now();
+          if (now - lastWheelNav > 500) {
+            lastWheelNav = now;
+            goToSlide(e.deltaX > 0 ? currentSlide + 1 : currentSlide - 1);
+          }
+        }
+      }, { passive: true });
+
+      /* Tooltip Positioning */
+      function positionTooltipAt(clientX, clientY) {
+        tooltip.classList.remove("is-pinned-mobile");
+        var pad = 16;
+        var rect = tooltip.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+
+        var x = clientX + pad;
+        var y = clientY + pad;
+
+        if (x + rect.width + 12 > vw) x = clientX - rect.width - pad;
+        if (x < 12) x = 12;
+
+        if (y + rect.height + 12 > vh) y = clientY - rect.height - pad;
+        if (y < 12) y = 12;
+
+        tooltip.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(y) + "px, 0)";
+      }
+
+      function positionTooltipOutsideBox(box) {
+        tooltip.classList.remove("is-pinned-mobile");
+        var pad = 12;
+        var rect = tooltip.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+
+        var fitsRight = box.right + pad + rect.width + 12 <= vw;
+        var fitsBelow = box.bottom + pad + rect.height + 12 <= vh;
+        var x, y;
+
+        if (fitsRight && fitsBelow) {
+          x = box.right + pad;
+          y = box.bottom + pad;
+        } else if (fitsBelow) {
+          x = Math.max(12, vw - rect.width - 12);
+          y = box.bottom + pad;
+        } else if (fitsRight) {
+          x = box.right + pad;
+          y = Math.max(12, vh - rect.height - 12);
+        } else {
+          x = box.left - rect.width - pad;
+          if (x < 12) x = Math.max(12, vw - rect.width - 12);
+          y = Math.max(12, vh - rect.height - 12);
+        }
+
+        tooltip.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(y) + "px, 0)";
+      }
+
+      function positionTooltipNearGroup(key) {
+        var group = document.querySelector('.hit-group[data-item="' + key + '"]');
+        if (!group || window.innerWidth <= 780) {
+          tooltip.classList.add("is-pinned-mobile");
+          return;
+        }
+        var shapes = group.querySelectorAll(".hit-shape");
+        var targetBox = null;
+        if (shapes.length > 0) {
+          var vf = viewportFrame.getBoundingClientRect();
+          var vwSpan = vf.width || 1;
+          var vhSpan = vf.height || 1;
+          var bestScore = -Infinity;
+          shapes.forEach(function (s) {
+            var b = s.getBoundingClientRect();
+            if (b.width === 0 && b.height === 0) return;
+            var score = ((b.right - vf.left) / vwSpan) + ((b.bottom - vf.top) / vhSpan);
+            if (score > bestScore) {
+              bestScore = score;
+              targetBox = b;
+            }
+          });
+        }
+        if (!targetBox) {
+          targetBox = group.getBoundingClientRect();
+        }
+        positionTooltipOutsideBox(targetBox);
+      }
+
+      groups.forEach(function (group) {
+        var key = group.getAttribute("data-item");
+        var ownerSlide = Number(group.getAttribute("data-slide-owner"));
+
+        group.addEventListener("pointerenter", function (e) {
+          if (currentSlide !== ownerSlide) return;
+          setActiveState(key);
+          positionTooltipAt(e.clientX, e.clientY);
+        });
+
+        group.addEventListener("pointermove", function (e) {
+          if (currentSlide !== ownerSlide) return;
+          if (activeKey !== key) setActiveState(key);
+          positionTooltipAt(e.clientX, e.clientY);
+        });
+
+        group.addEventListener("pointerleave", function () {
+          setActiveState(null);
+        });
+
+        group.addEventListener("focus", function () {
+          if (currentSlide !== ownerSlide) return;
+          setActiveState(key);
+          positionTooltipNearGroup(key);
+        });
+
+        group.addEventListener("blur", function () {
+          setActiveState(null);
+        });
+
+        group.addEventListener("click", function (e) {
+          if (currentSlide !== ownerSlide) return;
+          setActiveState(key);
+          if (window.innerWidth <= 780) {
+            tooltip.classList.add("is-pinned-mobile");
+          } else {
+            positionTooltipAt(e.clientX, e.clientY);
+          }
+        });
+      });
+
+      pills.forEach(function (pill) {
+        var key = pill.getAttribute("data-pill");
+
+        pill.addEventListener("pointerenter", function () {
+          if (!ITEMS[key] || ITEMS[key].slide !== currentSlide) return;
+          setActiveState(key);
+          positionTooltipNearGroup(key);
+        });
+
+        pill.addEventListener("pointerleave", function () {
+          setActiveState(null);
+        });
+
+        pill.addEventListener("click", function () {
+          if (!ITEMS[key] || ITEMS[key].slide !== currentSlide) return;
+          if (activeKey === key && tooltip.classList.contains("is-visible")) {
+            setActiveState(null);
+          } else {
+            setActiveState(key);
+            positionTooltipNearGroup(key);
+          }
+        });
+      });
+
+      document.addEventListener("pointerdown", function (e) {
+        if (!viewportFrame.contains(e.target) && !e.target.closest(".equipment-bar")) {
+          setActiveState(null);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

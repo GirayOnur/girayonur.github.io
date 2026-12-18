@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Giray Önür</title>
-  <meta name="description" content="I design intelligent decision-making and control methods for complex real-world systems.">
+  <meta name="description" content="Giray Önür — PhD candidate at Delft Center for Systems and Control, TU Delft. Designing intelligent decision-making and control methods for complex real-world systems.">
   <meta name="theme-color" content="#08080a">
   <link rel="canonical" href="https://girayonur.github.io/">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
@@ -16,17 +16,21 @@
   <meta property="og:image" content="https://girayonur.github.io/assets/img/profile.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
       --bg: #08080a;
       --text: #f4f4f5;
-      --muted: #a1a1aa;
+      --text-secondary: #d4d4d8;
+      --muted: #a8a8b3;
       --border: rgba(255, 255, 255, 0.1);
       --border-hover: rgba(255, 255, 255, 0.24);
       --surface: rgba(255, 255, 255, 0.04);
       --surface-hover: rgba(255, 255, 255, 0.09);
+      --accent-gold: #d6b36a;
+      --accent-gold-bright: #f5dfb0;
+      --accent-gold-dim: rgba(214, 179, 106, 0.32);
     }
 
     *,
@@ -49,26 +53,27 @@
     body {
       min-height: 100svh;
       background-image: radial-gradient(
-        700px circle at 50% 0%,
-        rgba(255, 255, 255, 0.04),
-        transparent 70%
+        820px 480px at 50% 0%,
+        rgba(214, 179, 106, 0.045),
+        transparent 72%
       );
     }
 
     .page {
       width: 100%;
-      max-width: 760px;
+      max-width: 800px;
       min-height: 100svh;
       margin: 0 auto;
-      padding: clamp(2rem, 5vh, 4rem) 1.5rem;
+      padding: clamp(2rem, 4.5vh, 3.5rem) 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: clamp(1.75rem, 4vh, 2.5rem);
+      gap: clamp(1.65rem, 3.5vh, 2.3rem);
     }
 
     .intro {
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -76,48 +81,83 @@
     }
 
     .avatar {
-      width: 108px;
-      height: 108px;
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1rem;
     }
 
     .name {
-      font-size: clamp(1.4rem, 2.2vw, 1.65rem);
+      font-size: clamp(1.45rem, 2.2vw, 1.7rem);
       font-weight: 600;
       letter-spacing: -0.025em;
       color: var(--text);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
     }
 
     .statement {
-      font-size: 1rem;
-      line-height: 1.6;
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.52;
+      color: var(--text-secondary);
+      text-align: center;
+      text-wrap: balance;
+      margin-bottom: 0.55rem;
+    }
+
+    .bio {
+      width: 100%;
+      max-width: 47em;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      text-align: justify;
+      -webkit-hyphens: manual;
+      hyphens: manual;
+      word-spacing: -0.03em;
+      font-size: 0.9rem;
+      font-weight: 400;
+      line-height: 1.52;
       color: var(--muted);
-      white-space: nowrap;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .bio a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: rgba(214, 179, 106, 0.42);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
+    }
+
+    .bio a:hover,
+    .bio a:focus-visible {
+      color: var(--accent-gold-bright);
+      text-decoration-color: var(--accent-gold);
+      outline: none;
     }
 
     .links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .links a {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.5rem 0.95rem;
+      padding: 0.48rem 0.92rem;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 500;
       text-decoration: none;
       transition: background-color 0.18s ease, border-color 0.18s ease;
@@ -135,40 +175,159 @@
       flex-shrink: 0;
     }
 
-    .video-frame {
+    /* Unified Clickable Side-by-Side Research Showcase Cards */
+    .showcase-grid {
       width: 100%;
-      max-width: 720px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      max-width: 740px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
     }
 
-    .video-frame video {
+    .showcase-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid var(--accent-gold-dim);
+      background: linear-gradient(180deg, rgba(24, 20, 15, 0.94) 0%, rgba(11, 10, 8, 0.98) 100%);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(245, 223, 176, 0.08),
+        0 14px 34px rgba(0, 0, 0, 0.62);
+      transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        box-shadow 0.24s ease;
+    }
+
+    .showcase-card__media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #050608;
+      border-bottom: 1px solid rgba(214, 179, 106, 0.2);
+      transition: border-color 0.2s ease;
+    }
+
+    .showcase-card__media video {
       display: block;
       width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      background: #000;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+      transition:
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.28s ease;
     }
 
-    @media (max-width: 720px) {
-      .statement {
-        white-space: normal;
-        text-wrap: balance;
-        font-size: 0.9375rem;
+    .showcase-card__vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.46);
+      background: linear-gradient(
+        180deg,
+        transparent 62%,
+        rgba(8, 8, 10, 0.48) 100%
+      );
+    }
+
+    .showcase-card__bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.68rem 0.92rem;
+      background: linear-gradient(180deg, rgba(28, 23, 17, 0.92) 0%, rgba(13, 12, 10, 0.98) 100%);
+      box-shadow: inset 0 1px 0 rgba(245, 223, 176, 0.08);
+      transition: background 0.2s ease;
+    }
+
+    .showcase-card__pip {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      transform: rotate(45deg);
+      border: 1px solid rgba(214, 179, 106, 0.68);
+      background: rgba(214, 179, 106, 0.16);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .showcase-card__title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: #f1e6d0;
+      transition: color 0.18s ease;
+    }
+
+    .showcase-card:hover,
+    .showcase-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(245, 223, 176, 0.18),
+        0 0 22px rgba(214, 179, 106, 0.15),
+        0 18px 40px rgba(0, 0, 0, 0.75);
+      outline: none;
+    }
+
+    .showcase-card:hover .showcase-card__media,
+    .showcase-card:focus-visible .showcase-card__media {
+      border-bottom-color: rgba(214, 179, 106, 0.42);
+    }
+
+    .showcase-card:hover .showcase-card__media video,
+    .showcase-card:focus-visible .showcase-card__media video {
+      transform: scale(1.035);
+      filter: brightness(1.05);
+    }
+
+    .showcase-card:hover .showcase-card__bar,
+    .showcase-card:focus-visible .showcase-card__bar {
+      background: linear-gradient(180deg, rgba(38, 31, 21, 0.95) 0%, rgba(16, 14, 11, 0.99) 100%);
+    }
+
+    .showcase-card:hover .showcase-card__pip,
+    .showcase-card:focus-visible .showcase-card__pip {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold-bright);
+      box-shadow: 0 0 7px rgba(214, 179, 106, 0.6);
+    }
+
+    .showcase-card:hover .showcase-card__title,
+    .showcase-card:focus-visible .showcase-card__title {
+      color: #fffaf0;
+    }
+
+    @media (max-width: 660px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        gap: 1.1rem;
+      }
+
+      .statement,
+      .bio {
+        font-size: 0.875rem;
       }
     }
 
     @media (max-width: 480px) {
       .page {
-        padding: 2rem 1.1rem;
+        padding: 1.85rem 1.1rem 2.25rem;
       }
 
       .avatar {
-        width: 96px;
-        height: 96px;
+        width: 94px;
+        height: 94px;
       }
     }
   </style>
@@ -179,6 +338,13 @@
     "name": "Giray Önür",
     "url": "https://girayonur.github.io/",
     "image": "https://girayonur.github.io/assets/img/profile.jpg",
+    "email": "mailto:g.oenuer@tudelft.nl",
+    "jobTitle": "PhD Candidate",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Delft Center for Systems and Control, TU Delft",
+      "url": "https://www.dcsc.tudelft.nl/"
+    },
     "description": "I design intelligent decision-making and control methods for complex real-world systems.",
     "sameAs": [
       "https://www.linkedin.com/in/giray-onur/",
@@ -194,12 +360,30 @@
         class="avatar"
         src="assets/img/profile.jpg?v=3"
         alt="Giray Önür"
-        width="108"
-        height="108"
+        width="104"
+        height="104"
       >
       <h1 class="name">Giray Önür</h1>
       <p class="statement">I design intelligent decision-making and control methods for complex real-world systems.</p>
-      <nav class="links" aria-label="Profiles">
+
+      <div class="bio">
+        <p>
+          I am cur&shy;rent&shy;ly a PhD can&shy;di&shy;date at the
+          <a href="https://www.dcsc.tudelft.nl/" target="_blank" rel="noopener noreferrer">Delft Center for Systems and Control</a>,
+          <a href="https://www.tudelft.nl/" target="_blank" rel="noopener noreferrer">TU Delft</a>,
+          su&shy;per&shy;vised by <a href="https://www.bartdeschutter.org/" target="_blank" rel="noopener noreferrer">Bart De Schutter</a>
+          and Azita Dabiri, work&shy;ing on learn&shy;ing-based and op&shy;ti&shy;mi&shy;za&shy;tion-based con&shy;trol, with ap&shy;pli&shy;ca&shy;tions in
+          <a href="intelligent-transportation.html">in&shy;tel&shy;li&shy;gent trans&shy;por&shy;ta&shy;tion sys&shy;tems</a>.
+          Pre&shy;vi&shy;ous&shy;ly, I was a re&shy;search&shy;er at the
+          <a href="https://romer.metu.edu.tr/" target="_blank" rel="noopener noreferrer">Center for Robotics and Artificial Intelligence</a>,
+          work&shy;ing on <a href="icra-flocking.html">swarm ro&shy;bot&shy;ics</a>.
+        </p>
+        <p>
+          My back&shy;ground spans non&shy;lin&shy;ear op&shy;ti&shy;mi&shy;za&shy;tion, dif&shy;fer&shy;en&shy;tia&shy;ble op&shy;ti&shy;mi&shy;za&shy;tion, tra&shy;jec&shy;to&shy;ry plan&shy;ning, model pre&shy;dic&shy;tive con&shy;trol, deep learn&shy;ing, deep re&shy;in&shy;force&shy;ment learn&shy;ing, and mul&shy;ti-agent re&shy;in&shy;force&shy;ment learn&shy;ing. On the sys&shy;tems side, I have ex&shy;pe&shy;ri&shy;ence with mul&shy;ti-agent sim&shy;u&shy;la&shy;tion, real-world data col&shy;lec&shy;tion, sim-to-real trans&shy;fer, real-robot ex&shy;per&shy;i&shy;ments, and on&shy;board sens&shy;ing and com&shy;pu&shy;ta&shy;tion.
+        </p>
+      </div>
+
+      <nav class="links" aria-label="Profiles and contact">
         <a href="https://www.linkedin.com/in/giray-onur/" target="_blank" rel="noopener noreferrer">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
@@ -212,20 +396,113 @@
           </svg>
           <span>Google Scholar</span>
         </a>
+        <a href="mailto:g.oenuer@tudelft.nl" title="g.oenuer@tudelft.nl">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4M20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+          </svg>
+          <span>Email</span>
+        </a>
       </nav>
     </header>
 
-    <div class="video-frame">
-      <video
-        src="assets/video/PSM3D_static_obstacle.mp4?v=3"
-        autoplay
-        muted
-        loop
-        playsinline
-        controls
-        preload="metadata"
-      ></video>
-    </div>
+    <section class="showcase-grid" aria-label="Featured research">
+      <a class="showcase-card" href="intelligent-transportation.html">
+        <div class="showcase-card__media">
+          <video
+            src="assets/video/intelligent_transportation.mp4?v=5"
+            poster="assets/img/thumb-intelligent-transportation.jpg?v=1"
+            autoplay
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="auto"
+            tabindex="-1"
+            aria-hidden="true"
+          ></video>
+          <div class="showcase-card__vignette" aria-hidden="true"></div>
+        </div>
+        <div class="showcase-card__bar">
+          <span class="showcase-card__pip" aria-hidden="true"></span>
+          <span class="showcase-card__title">Intelligent Traffic Signal Control</span>
+        </div>
+      </a>
+
+      <a class="showcase-card" href="icra-flocking.html">
+        <div class="showcase-card__media">
+          <video
+            src="assets/video/PSM3D_static_obstacle.mp4?v=3"
+            poster="assets/img/thumb-swarm-flocking.jpg?v=2"
+            autoplay
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            disableremoteplayback
+            preload="auto"
+            tabindex="-1"
+            aria-hidden="true"
+          ></video>
+          <div class="showcase-card__vignette" aria-hidden="true"></div>
+        </div>
+        <div class="showcase-card__bar">
+          <span class="showcase-card__pip" aria-hidden="true"></span>
+          <span class="showcase-card__title">Predictive Control of Robot Swarms</span>
+        </div>
+      </a>
+    </section>
   </main>
+  <script>
+    (function () {
+      var videos = document.querySelectorAll(".showcase-card__media video");
+
+      function playAll() {
+        videos.forEach(function (v) {
+          v.muted = true;
+          if (v.ended || (v.duration && v.currentTime >= v.duration - 0.15)) {
+            v.currentTime = 0;
+          }
+          var p = v.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        });
+      }
+
+      videos.forEach(function (v) {
+        v.muted = true;
+        v.loop = true;
+
+        v.addEventListener("timeupdate", function () {
+          if (v.duration > 0 && v.currentTime >= v.duration - 0.12) {
+            v.currentTime = 0;
+            var p = v.play();
+            if (p && typeof p.catch === "function") p.catch(function () {});
+          }
+        });
+
+        v.addEventListener("ended", function () {
+          v.currentTime = 0;
+          var p = v.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        });
+
+        v.addEventListener("pause", function () {
+          if (!document.hidden) {
+            if (v.duration > 0 && v.currentTime >= v.duration - 0.2) {
+              v.currentTime = 0;
+            }
+            var p = v.play();
+            if (p && typeof p.catch === "function") p.catch(function () {});
+          }
+        });
+      });
+
+      playAll();
+      window.addEventListener("pageshow", playAll);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) playAll();
+      });
+    })();
+  </script>
 </body>
 </html>

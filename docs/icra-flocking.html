@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predictive Control of Robot Swarms | Giray Önür</title>
+  <meta name="description" content="3D flocking on a quadcopter swarm using onboard computation without inter-robot communication.">
+  <meta name="theme-color" content="#050608">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050608;
+      --panel: rgba(14, 12, 9, 0.96);
+      --text: #f5dfb0;
+      --gold-muted: #bfa065;
+      --accent-gold: #d6b36a;
+      --accent-gold-bright: #f7e5be;
+      --accent-gold-dim: rgba(214, 179, 106, 0.34);
+      --border: rgba(214, 179, 106, 0.28);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background-image: radial-gradient(900px 460px at 50% 0%, rgba(214, 179, 106, 0.06), transparent 72%);
+    }
+
+    /* Top Bar */
+    .topbar {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--accent-gold-bright);
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--accent-gold-dim);
+      background: rgba(214, 179, 106, 0.07);
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-btn:hover,
+    .nav-btn:focus-visible {
+      background: rgba(214, 179, 106, 0.16);
+      border-color: var(--accent-gold);
+      color: #fff8e7;
+      outline: none;
+    }
+
+    .nav-btn--primary {
+      border-color: var(--accent-gold-dim);
+      color: var(--accent-gold-bright);
+      background: rgba(214, 179, 106, 0.08);
+    }
+
+    .nav-btn--primary:hover,
+    .nav-btn--primary:focus-visible {
+      background: rgba(214, 179, 106, 0.16);
+      border-color: var(--accent-gold);
+    }
+
+    /* Main Centered One-Page Content */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0.35rem 1.5rem 1.25rem;
+      width: 100%;
+    }
+
+    .hero {
+      max-width: 960px;
+      margin: 0 auto 0.45rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: "Cinzel", serif;
+      font-weight: 600;
+      font-size: clamp(1.18rem, 2.05vw, 1.75rem);
+      line-height: 1.26;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #fff6df 0%, #e4d2a7 58%, #b39252 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-wrap: balance;
+      margin-bottom: 0.4rem;
+    }
+
+    .stage-hint {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      text-wrap: balance;
+      min-height: 1.1em;
+    }
+
+    /* Stage Wrapper: sizes 16:9 viewport cleanly so everything stays on one screen */
+    .carousel-shell {
+      position: relative;
+      width: min(100%, 1080px, calc((100svh - 200px) * 16 / 9));
+      min-width: min(100%, 320px);
+      margin: 0 auto;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      margin-bottom: 0.55rem;
+    }
+
+    .stage-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Shared 16:9 Frame for smooth sliding across Interactive Arena, Video, and Predictive Method */
+    .viewport-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(214, 179, 106, 0.3);
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.92),
+        0 22px 60px rgba(0, 0, 0, 0.88);
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .arena-artwork,
+    .slide-video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .arena-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: inset 0 0 55px 10px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Interactive SVG Hit-Map */
+    .arena-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+    }
+
+    .hit-group {
+      cursor: pointer;
+    }
+
+    .hit-shape {
+      fill: rgba(255, 138, 72, 0);
+      stroke: rgba(255, 163, 102, 0);
+      stroke-width: 2.2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      pointer-events: all;
+      transition: fill 0.18s ease, stroke 0.18s ease, filter 0.18s ease;
+    }
+
+    .hit-pad {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 26;
+      stroke-linejoin: round;
+      pointer-events: all;
+    }
+
+    .hit-pad--drone {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 14;
+      stroke-linejoin: round;
+      pointer-events: all;
+    }
+
+    /* Unified Distinctive Orange Inventory Glow Across All Categories */
+    .hit-group.is-active .hit-shape,
+    .hit-group:hover .hit-shape {
+      fill: rgba(255, 138, 72, 0.24);
+      stroke: #ffa366;
+      filter: drop-shadow(0 0 10px rgba(255, 132, 60, 0.92));
+    }
+
+    .hit-wire,
+    .hit-wire--back {
+      fill: none;
+      stroke: rgba(255, 163, 102, 0);
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      pointer-events: none;
+      transition: stroke 0.18s ease, filter 0.18s ease;
+    }
+
+    .hit-wire--back {
+      stroke-dasharray: 5 4;
+    }
+
+    .hit-group[data-item="start-pos"].is-active .hit-wire,
+    .hit-group[data-item="start-pos"]:hover .hit-wire {
+      stroke: #ffa366;
+      filter: drop-shadow(0 0 6px rgba(255, 132, 60, 0.8));
+    }
+
+    .hit-group[data-item="start-pos"].is-active .hit-wire--back,
+    .hit-group[data-item="start-pos"]:hover .hit-wire--back {
+      stroke: rgba(255, 163, 102, 0.52);
+    }
+
+    .hit-floor-line {
+      fill: none;
+      stroke: rgba(255, 163, 102, 0);
+      stroke-width: 3.6;
+      stroke-linecap: round;
+      pointer-events: none;
+      transition: stroke 0.18s ease, filter 0.18s ease;
+    }
+
+    .hit-group[data-item="end-line"].is-active .hit-floor-line,
+    .hit-group[data-item="end-line"]:hover .hit-floor-line {
+      stroke: #ffb685;
+      filter: drop-shadow(0 0 8px rgba(255, 132, 60, 0.95));
+    }
+
+    /* Path of Exile–Inspired Dark-Gold Carousel Arrow Controls */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 10;
+      width: 46px;
+      height: 46px;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--accent-gold-bright);
+      background: radial-gradient(circle at 50% 50%, rgba(28, 23, 16, 0.96), rgba(9, 8, 7, 0.98));
+      border: 1px solid #7d6134;
+      box-shadow:
+        0 0 0 1px #000,
+        inset 0 0 0 1px rgba(245, 223, 176, 0.12),
+        0 10px 26px rgba(0, 0, 0, 0.85);
+      border-radius: 50%;
+      transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .carousel-arrow--prev {
+      left: -23px;
+    }
+
+    .carousel-arrow--next {
+      right: -23px;
+    }
+
+    .carousel-arrow:hover,
+    .carousel-arrow:focus-visible {
+      border-color: #ebc97e;
+      color: #ffffff;
+      transform: translateY(-50%) scale(1.07);
+      box-shadow:
+        0 0 0 1px #000,
+        0 0 18px rgba(214, 179, 106, 0.42),
+        0 12px 28px rgba(0, 0, 0, 0.9);
+      outline: none;
+    }
+
+    .carousel-arrow[hidden] {
+      display: none;
+    }
+
+    .carousel-arrow svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Bottom Controls: Slide Pips */
+    .stage-footer {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .carousel-pips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .pip-btn {
+      background: none;
+      border: none;
+      padding: 0.3rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      color: var(--gold-muted);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 0.18s ease;
+    }
+
+    .pip-diamond {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      border: 1px solid #8a6c39;
+      background: #14110c;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pip-btn:hover,
+    .pip-btn.is-active {
+      color: var(--accent-gold-bright);
+    }
+
+    .pip-btn.is-active .pip-diamond {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold-bright);
+      box-shadow: 0 0 8px rgba(214, 179, 106, 0.65);
+    }
+
+    .equipment-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .equipment-bar[hidden] {
+      display: none;
+    }
+
+    .equip-pill {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #dfc387;
+      background: rgba(214, 179, 106, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.34rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .equip-pill:hover,
+    .equip-pill.is-active {
+      color: #fff4df;
+      border-color: #ffa366;
+      background: rgba(255, 138, 72, 0.16);
+    }
+
+    /* Brief, Crisp Inventory-Style Floating Tooltip */
+    .tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      max-width: min(355px, calc(100vw - 24px));
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.12s ease, visibility 0.12s ease;
+      background: var(--panel);
+      border: 1px solid #8a6c39;
+      border-radius: 6px;
+      box-shadow:
+        0 0 0 1px #000,
+        0 14px 36px rgba(0, 0, 0, 0.92);
+      overflow: hidden;
+    }
+
+    .tooltip.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .tooltip__header {
+      padding: 0.38rem 0.8rem;
+      background: linear-gradient(90deg, rgba(138, 108, 57, 0.28), rgba(138, 108, 57, 0.12));
+      border-bottom: 1px solid rgba(214, 179, 106, 0.25);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #ebd094;
+    }
+
+    .tooltip__text {
+      padding: 0.6rem 0.85rem 0.65rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.42;
+      color: var(--accent-gold-bright);
+    }
+
+    @media (max-width: 780px) {
+      .main-stage {
+        padding: 0.5rem 1rem 1.25rem;
+      }
+
+      .carousel-arrow {
+        width: 38px;
+        height: 38px;
+      }
+
+      .carousel-arrow--prev {
+        left: 8px;
+      }
+
+      .carousel-arrow--next {
+        right: 8px;
+      }
+
+      .tooltip.is-pinned-mobile {
+        left: 50% !important;
+        top: auto !important;
+        bottom: 14px !important;
+        transform: translateX(-50%) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Navigation">
+    <a class="nav-btn" href="index.html">← Home</a>
+  </nav>
+
+  <main class="main-stage">
+    <header class="hero">
+      <h1>Predictive Control of Robot Swarms</h1>
+      <p class="stage-hint" id="stageHint">3D flocking on a quadcopter swarm using onboard computation without inter-robot communication.</p>
+    </header>
+
+    <section class="carousel-shell" aria-label="Experiment video, interactive setup, and predictive method">
+      <div class="stage-header">
+        <!-- Slide 2 Quick-Inspect Inventory Menu -->
+        <div class="equipment-bar" data-bar-slide="1" role="toolbar" aria-label="Inspect arena components" hidden>
+          <button class="equip-pill" type="button" data-pill="start-pos">Starting Position</button>
+          <button class="equip-pill" type="button" data-pill="end-line">End Line</button>
+          <button class="equip-pill" type="button" data-pill="cylinders">Obstacles</button>
+          <button class="equip-pill" type="button" data-pill="cameras">Mocap System</button>
+          <button class="equip-pill" type="button" data-pill="laptop">Computer</button>
+          <button class="equip-pill" type="button" data-pill="radio">USB Radio</button>
+          <button class="equip-pill" type="button" data-pill="drones">Quadcopters</button>
+        </div>
+
+        <!-- Slide 3 Quick-Inspect Inventory Menu -->
+        <div class="equipment-bar" data-bar-slide="2" role="toolbar" aria-label="Inspect predictive method components" hidden>
+          <button class="equip-pill" type="button" data-pill="focal-drone">Focal Quadcopter</button>
+          <button class="equip-pill" type="button" data-pill="neighbor-drones">Neighbor Quadcopters</button>
+          <button class="equip-pill" type="button" data-pill="m-obstacles">Neighboring Obstacles</button>
+          <button class="equip-pill" type="button" data-pill="focal-preds">Focal Predicted Positions</button>
+          <button class="equip-pill" type="button" data-pill="neighbor-preds">Neighbor Predicted Positions</button>
+          <button class="equip-pill" type="button" data-pill="selected-pred">Selected Position</button>
+        </div>
+      </div>
+
+      <div class="stage-row">
+        <button
+          class="carousel-arrow carousel-arrow--prev"
+          id="prevBtn"
+          type="button"
+          aria-label="Previous slide"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="viewport-frame" id="viewportFrame">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 1: Real-Swarm Experiment Video (exact same 16:9 frame) -->
+            <div class="slide" data-slide="0">
+              <video
+                class="slide-video"
+                id="experimentVideo"
+                src="assets/video/PSM3D_static_obstacle.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                preload="auto"
+              ></video>
+            </div>
+
+            <!-- Slide 2: Interactive Experimental Arena -->
+            <div class="slide" data-slide="1">
+              <img
+                class="arena-artwork"
+                src="assets/img/poe2-flocking-arena.jpg?v=15"
+                alt="Indoor robotics lab with 4-sided mocap camera truss, five cylindrical green obstacles arranged in an X-shape along the direction of motion, five Crazyflie 2.1 micro quadcopters inside the arena with top mocap markers, computer running VS Code, and USB radio antenna."
+                width="1344"
+                height="756"
+                draggable="false"
+              >
+              <div class="arena-vignette" aria-hidden="true"></div>
+
+              <svg
+                class="arena-svg"
+                viewBox="0 0 1344 756"
+                xmlns="http://www.w3.org/2000/svg"
+                role="group"
+                aria-label="Interactive experimental setup"
+              >
+                <!-- 0a. Starting Position (3D right-foreground takeoff volume, centered inside arena and placed below obstacles/drones in z-order) -->
+                <g class="hit-group" data-slide-owner="1" data-item="start-pos" tabindex="0" role="button" aria-label="Starting Position: Initial takeoff volume.">
+                  <polygon class="hit-shape" points="908,474 1074,398 1150,410 1146,506 982,596 906,582" />
+                  <polyline class="hit-wire--back" points="1074,398 1070,492" />
+                  <polyline class="hit-wire--back" points="906,582 1070,492 1146,506" />
+                  <polyline class="hit-wire" points="908,474 984,486 1150,410" />
+                  <polyline class="hit-wire" points="984,486 982,596" />
+                </g>
+
+                <!-- 0b. End Line (2/3-height finish plane placed slightly earlier than the back-left metal frame near the window wall) -->
+                <g class="hit-group" data-slide-owner="1" data-item="end-line" tabindex="0" role="button" aria-label="End Line: Target end line marking the completion of the experiment.">
+                  <polygon class="hit-shape" points="150,286 344,287 346,496 302,503 296,466 154,484" />
+                  <polygon class="hit-shape" points="434,288 600,289 601,455 438,481" />
+                  <line class="hit-floor-line" x1="302" y1="503" x2="346" y2="496" />
+                  <line class="hit-floor-line" x1="438" y1="481" x2="601" y2="455" />
+                </g>
+
+                <!-- 1. Cylindrical Obstacles (5 X-arranged cylinders along motion axis) -->
+                <g class="hit-group" data-slide-owner="1" data-item="cylinders" tabindex="0" role="button" aria-label="Obstacles: Obstacles on the way.">
+                  <polygon class="hit-shape" points="344,284 433,284 438,518 433,531 352,531 346,518" />
+                  <polygon class="hit-shape" points="603,266 666,266 666,277 627,278 627,442 605,442 601,432" />
+                  <polygon class="hit-shape" points="626,277 701,277 701,294 647,295 648,492 628,492 623,482" />
+                  <polygon class="hit-shape" points="646,294 750,294 749,580 738,595 655,595 645,580" />
+                  <polygon class="hit-shape" points="936,281 1020,281 1016,512 1009,524 935,524 929,512" />
+                </g>
+
+                <!-- 2. Five Crazyflie 2.1 Quadcopters (all strictly inside the mocap arena) -->
+                <g class="hit-group" data-slide-owner="1" data-item="drones" tabindex="0" role="button" aria-label="Quadcopters: Onboard computation of control inputs on the microcontroller using estimated states received via USB radio.">
+                  <polygon class="hit-pad--drone" points="473,382 499,377 525,382 521,401 477,401" />
+                  <polygon class="hit-shape" points="473,382 499,377 525,382 521,401 477,401" />
+                  <polygon class="hit-pad--drone" points="506,342 536,336 562,342 558,364 510,364" />
+                  <polygon class="hit-shape" points="506,342 536,336 562,342 558,364 510,364" />
+                  <polygon class="hit-pad--drone" points="538,413 569,406 598,413 594,435 542,435" />
+                  <polygon class="hit-shape" points="538,413 569,406 598,413 594,435 542,435" />
+                  <polygon class="hit-pad--drone" points="759,336 784,330 807,336 804,353 762,353" />
+                  <polygon class="hit-shape" points="759,336 784,330 807,336 804,353 762,353" />
+                  <polygon class="hit-pad--drone" points="759,425 783,419 806,425 803,443 762,443" />
+                  <polygon class="hit-shape" points="759,425 783,419 806,425 803,443 762,443" />
+                </g>
+
+                <!-- 3. Mocap System -->
+                <g class="hit-group" data-slide-owner="1" data-item="cameras" tabindex="0" role="button" aria-label="Mocap System: Motion capture system tracking the positions of quadcopters and obstacles.">
+                  <polygon class="hit-shape" points="158,138 182,138 193,168 182,193 153,184 152,155" />
+                  <polygon class="hit-shape" points="389,115 415,115 429,146 426,181 398,181 387,160" />
+                  <polygon class="hit-shape" points="542,154 559,154 565,176 558,202 536,197 535,172" />
+                  <polygon class="hit-shape" points="676,165 693,165 697,183 693,203 674,203 672,182" />
+                  <polygon class="hit-shape" points="756,84 780,84 788,128 784,169 750,169 746,118" />
+                  <polygon class="hit-shape" points="926,154 944,154 950,178 942,199 920,197 920,174" />
+                  <polygon class="hit-shape" points="1016,108 1040,108 1049,162 1033,178 1007,178 1000,136" />
+                  <polygon class="hit-shape" points="1206,145 1227,145 1231,182 1212,195 1196,192 1196,166" />
+                </g>
+
+                <!-- 4. Computer -->
+                <g class="hit-group" data-slide-owner="1" data-item="laptop" tabindex="0" role="button" aria-label="Computer: Estimated states of quadcopters and obstacles are computed from mocap data.">
+                  <polygon class="hit-shape" points="65,495 296,466 320,603 415,650 414,658 183,719 102,660" />
+                </g>
+
+                <!-- 5. USB Radio & Whip Antenna -->
+                <g class="hit-group" data-slide-owner="1" data-item="radio" tabindex="0" role="button" aria-label="USB Radio: Estimated states are communicated to the quadcopters via USB radio.">
+                  <polygon class="hit-pad" points="413,608 434,601 474,610 474,524 494,524 494,618 506,624 506,640 481,648 413,622" />
+                  <polygon class="hit-shape" points="413,608 434,601 478,613 477,531 490,531 491,618 504,624 504,638 481,646 413,622" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Slide 3: Close-Up Interactive Predictive Single-Step Method (PSM) -->
+            <div class="slide" data-slide="2">
+              <img
+                class="arena-artwork"
+                src="assets/img/poe2-flocking-method.jpg?v=16"
+                alt="Close-up illustration of the 3D Predictive Single-step Method among five X-arranged cylindrical obstacles oriented right-to-left towards the window end line, showing one focal quadcopter with seven single-step candidate predicted positions to its left (with the forward-left selected position tinted red), its three closest neighbor quadcopters each with a single bluish predicted position to its left, one farther non-neighbor quadcopter with no prediction, and the two closest neighboring obstacles."
+                width="1344"
+                height="756"
+                draggable="false"
+              >
+              <div class="arena-vignette" aria-hidden="true"></div>
+
+              <svg
+                class="arena-svg"
+                viewBox="0 0 1344 756"
+                xmlns="http://www.w3.org/2000/svg"
+                role="group"
+                aria-label="Interactive predictive single-step method diagram"
+              >
+                <!-- 1. Neighboring Obstacles (strictly the m = 2 closest obstacles to the focal quadcopter) -->
+                <g class="hit-group" data-slide-owner="2" data-item="m-obstacles" tabindex="0" role="button" aria-label="Neighboring Obstacles: The m closest obstacles (m = 2 in this experiment) considered by the focal quadcopter.">
+                  <polygon class="hit-shape" points="606,108 676,100 746,108 746,160 658,170 660,502 626,502 608,486" />
+                  <polygon class="hit-shape" points="656,168 752,158 848,168 840,664 824,692 752,702 674,690 662,664" />
+                </g>
+
+                <!-- 2. Focal Quadcopter (planning right-to-left towards the window end line) -->
+                <g class="hit-group" data-slide-owner="2" data-item="focal-drone" tabindex="0" role="button" aria-label="Focal Quadcopter: Computes its next control input onboard based on the minimum-cost predicted position, considering only a limited number of nearby quadcopters and obstacles for scalability.">
+                  <polygon class="hit-pad--drone" points="512,452 562,428 592,428 646,448 646,482 598,488 594,508 580,508 574,486 512,484" />
+                  <polygon class="hit-shape" points="512,452 562,428 592,428 646,448 646,482 598,488 594,508 580,508 574,486 512,484" />
+                </g>
+
+                <!-- 3. Focal Quadcopter's 7 Predicted Future Positions (all 7 leftward candidates, including the red one) -->
+                <g class="hit-group" data-slide-owner="2" data-item="focal-preds" tabindex="0" role="button" aria-label="Focal Predicted Positions: Candidate future positions evaluated by the focal quadcopter's cost function.">
+                  <polygon class="hit-shape" points="376,348 424,328 450,328 498,346 498,372 454,392 432,392 376,372" />
+                  <polygon class="hit-shape" points="496,390 540,368 564,368 604,388 604,412 566,428 544,428 496,412" />
+                  <polygon class="hit-shape hit-shape--chosen" points="256,402 308,380 334,380 386,400 386,426 338,446 314,446 256,426" />
+                  <polygon class="hit-shape" points="378,430 426,408 452,408 500,428 500,454 454,476 432,476 378,454" />
+                  <polygon class="hit-shape" points="258,478 312,456 338,456 392,476 392,504 344,528 320,528 258,504" />
+                  <polygon class="hit-shape" points="376,516 426,494 452,494 500,514 500,540 454,564 432,564 376,540" />
+                  <polygon class="hit-shape" points="492,548 544,524 570,524 620,546 620,574 574,598 550,598 492,574" />
+                </g>
+
+                <!-- 4. Selected Position (layered on top so hovering the red ghost directly shows its minimal-cost tooltip) -->
+                <g class="hit-group" data-slide-owner="2" data-item="selected-pred" tabindex="0" role="button" aria-label="Selected Position: Predicted position with the minimum cost, selected to determine the focal quadcopter's next control input.">
+                  <polygon class="hit-shape" points="256,402 308,380 334,380 386,400 386,426 338,446 314,446 256,426" />
+                </g>
+
+                <!-- 5. Neighbor Quadcopters (strictly the n = 3 closest quadcopters; the 4th far upper-right robot is excluded) -->
+                <g class="hit-group" data-slide-owner="2" data-item="neighbor-drones" tabindex="0" role="button" aria-label="Neighbor Quadcopters: The n closest neighboring quadcopters (n = 3 in this experiment) considered by the focal quadcopter.">
+                  <polygon class="hit-shape" points="382,236 432,212 458,212 508,234 508,262 462,282 438,282 382,262" />
+                  <polygon class="hit-shape" points="394,634 450,598 480,598 536,626 536,660 486,692 462,692 394,664" />
+                  <polygon class="hit-shape" points="886,458 934,434 958,434 1006,454 1006,484 966,508 944,508 886,484" />
+                </g>
+
+                <!-- 6. Neighbor Predicted Positions (strictly 1 blueish leftward predicted position for each of the n = 3 closest neighbors) -->
+                <g class="hit-group" data-slide-owner="2" data-item="neighbor-preds" tabindex="0" role="button" aria-label="Neighbor Predicted Positions: Predicted positions of the neighbor quadcopters used in the focal quadcopter's cost calculation, assuming each neighbor moves toward the end line at the predefined flocking speed.">
+                  <polygon class="hit-shape" points="268,230 318,210 344,210 392,228 392,252 346,272 324,272 268,252" />
+                  <polygon class="hit-shape" points="256,594 324,562 356,562 420,590 420,622 362,650 336,650 256,622" />
+                  <polygon class="hit-shape" points="776,428 832,406 858,406 912,426 912,452 862,476 838,476 776,452" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <button
+          class="carousel-arrow carousel-arrow--next"
+          id="nextBtn"
+          type="button"
+          aria-label="Next slide"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="stage-footer">
+        <div class="carousel-pips" role="tablist" aria-label="Slides">
+          <button class="pip-btn is-active" type="button" role="tab" aria-selected="true" data-go-slide="0">
+            <span class="pip-diamond" aria-hidden="true"></span>
+            <span>Experiment Video</span>
+          </button>
+          <button class="pip-btn" type="button" role="tab" aria-selected="false" data-go-slide="1">
+            <span class="pip-diamond" aria-hidden="true"></span>
+            <span>Interactive Setup</span>
+          </button>
+          <button class="pip-btn" type="button" role="tab" aria-selected="false" data-go-slide="2">
+            <span class="pip-diamond" aria-hidden="true"></span>
+            <span>Predictive Method</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="tooltip" id="tooltip" role="status" aria-live="polite">
+    <div class="tooltip__header" id="ttHeader"></div>
+    <div class="tooltip__text" id="ttText"></div>
+  </aside>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var ITEMS = {
+        /* Slide 2: Experimental Arena */
+        drones: {
+          slide: 1,
+          header: "Quadcopters",
+          text: "Onboard computation of control inputs on the microcontroller using estimated states received via USB radio."
+        },
+        cylinders: {
+          slide: 1,
+          header: "Obstacles",
+          text: "Obstacles on the way."
+        },
+        "start-pos": {
+          slide: 1,
+          header: "Starting Position",
+          text: "Initial takeoff volume."
+        },
+        "end-line": {
+          slide: 1,
+          header: "End Line",
+          text: "Target end line marking the completion of the experiment."
+        },
+        cameras: {
+          slide: 1,
+          header: "Mocap System",
+          text: "Motion capture system tracking the positions of quadcopters and obstacles."
+        },
+        laptop: {
+          slide: 1,
+          header: "Computer",
+          text: "Estimated states of quadcopters and obstacles are computed from mocap data."
+        },
+        radio: {
+          slide: 1,
+          header: "USB Radio",
+          text: "Estimated states are communicated to the quadcopters via USB radio."
+        },
+
+        /* Slide 3: Predictive Single-Step Method */
+        "focal-drone": {
+          slide: 2,
+          header: "Focal Quadcopter",
+          text: "Computes its next control input onboard based on the minimum-cost predicted position, considering only a limited number of nearby quadcopters and obstacles for scalability."
+        },
+        "neighbor-drones": {
+          slide: 2,
+          header: "Neighbor Quadcopters",
+          text: "The n closest neighboring quadcopters (n = 3 in this experiment) considered by the focal quadcopter."
+        },
+        "m-obstacles": {
+          slide: 2,
+          header: "Neighboring Obstacles",
+          text: "The m closest obstacles (m = 2 in this experiment) considered by the focal quadcopter."
+        },
+        "focal-preds": {
+          slide: 2,
+          header: "Focal Predicted Positions",
+          text: "Candidate future positions evaluated by the focal quadcopter's cost function."
+        },
+        "neighbor-preds": {
+          slide: 2,
+          header: "Neighbor Predicted Positions",
+          text: "Predicted positions of the neighbor quadcopters used in the focal quadcopter's cost calculation, assuming each neighbor moves toward the end line at the predefined flocking speed."
+        },
+        "selected-pred": {
+          slide: 2,
+          header: "Selected Position",
+          text: "Predicted position with the minimum cost, selected to determine the focal quadcopter's next control input."
+        }
+      };
+
+      var SLIDE_HINTS = [
+        "3D flocking on a quadcopter swarm using onboard computation without inter-robot communication.",
+        "3D flocking on a quadcopter swarm using onboard computation without inter-robot communication.",
+        "3D flocking on a quadcopter swarm using onboard computation without inter-robot communication."
+      ];
+
+      var tooltip = document.getElementById("tooltip");
+      var ttHeader = document.getElementById("ttHeader");
+      var ttText = document.getElementById("ttText");
+      var viewportFrame = document.getElementById("viewportFrame");
+      var track = document.getElementById("carouselTrack");
+      var slides = track.querySelectorAll(".slide");
+      var prevBtn = document.getElementById("prevBtn");
+      var nextBtn = document.getElementById("nextBtn");
+      var pipBtns = document.querySelectorAll("[data-go-slide]");
+      var equipBars = document.querySelectorAll("[data-bar-slide]");
+      var stageHint = document.getElementById("stageHint");
+      var video = document.getElementById("experimentVideo");
+      var groups = document.querySelectorAll(".hit-group");
+      var pills = document.querySelectorAll(".equip-pill");
+
+      var currentSlide = 0;
+      var activeKey = null;
+
+      function setActiveState(key) {
+        if (key && ITEMS[key] && ITEMS[key].slide !== currentSlide) {
+          key = null;
+        }
+        activeKey = key;
+        groups.forEach(function (g) {
+          g.classList.toggle("is-active", g.getAttribute("data-item") === key);
+        });
+        pills.forEach(function (p) {
+          p.classList.toggle("is-active", p.getAttribute("data-pill") === key);
+        });
+        if (key && ITEMS[key]) {
+          ttHeader.textContent = ITEMS[key].header;
+          ttText.textContent = ITEMS[key].text;
+          tooltip.classList.add("is-visible");
+        } else {
+          tooltip.classList.remove("is-visible");
+          tooltip.classList.remove("is-pinned-mobile");
+        }
+      }
+
+      function goToSlide(idx) {
+        var maxIdx = slides.length - 1;
+        var next = Math.max(0, Math.min(maxIdx, idx));
+        if (next === currentSlide && track.style.transform) return;
+
+        currentSlide = next;
+        setActiveState(null);
+        track.style.transform = "translate3d(-" + (currentSlide * 100) + "%, 0, 0)";
+
+        prevBtn.hidden = currentSlide === 0;
+        nextBtn.hidden = currentSlide === maxIdx;
+
+        pipBtns.forEach(function (btn) {
+          var isMatch = Number(btn.getAttribute("data-go-slide")) === currentSlide;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+
+        equipBars.forEach(function (bar) {
+          bar.hidden = Number(bar.getAttribute("data-bar-slide")) !== currentSlide;
+        });
+
+        stageHint.textContent = SLIDE_HINTS[currentSlide] || "";
+
+        if (video) {
+          if (currentSlide === 0) {
+            var playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(function () {});
+            }
+          } else {
+            video.pause();
+          }
+        }
+      }
+
+      prevBtn.addEventListener("click", function () {
+        goToSlide(currentSlide - 1);
+      });
+
+      nextBtn.addEventListener("click", function () {
+        goToSlide(currentSlide + 1);
+      });
+
+      pipBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          goToSlide(Number(btn.getAttribute("data-go-slide")));
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") {
+          goToSlide(currentSlide + 1);
+        } else if (e.key === "ArrowLeft") {
+          goToSlide(currentSlide - 1);
+        }
+      });
+
+      /* Horizontal swipe support on touch & trackpad */
+      var touchStartX = null;
+      var touchStartY = null;
+
+      viewportFrame.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      viewportFrame.addEventListener("touchend", function (e) {
+        if (touchStartX === null || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = null;
+        touchStartY = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          goToSlide(dx < 0 ? currentSlide + 1 : currentSlide - 1);
+        }
+      }, { passive: true });
+
+      var lastWheelNav = 0;
+      viewportFrame.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaX) > 36 && Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.6) {
+          var now = Date.now();
+          if (now - lastWheelNav > 500) {
+            lastWheelNav = now;
+            goToSlide(e.deltaX > 0 ? currentSlide + 1 : currentSlide - 1);
+          }
+        }
+      }, { passive: true });
+
+      /* Tooltip Positioning */
+      function positionTooltipAt(clientX, clientY) {
+        tooltip.classList.remove("is-pinned-mobile");
+        var pad = 16;
+        var rect = tooltip.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+
+        var x = clientX + pad;
+        var y = clientY + pad;
+
+        if (x + rect.width + 12 > vw) x = clientX - rect.width - pad;
+        if (x < 12) x = 12;
+
+        if (y + rect.height + 12 > vh) y = clientY - rect.height - pad;
+        if (y < 12) y = 12;
+
+        tooltip.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(y) + "px, 0)";
+      }
+
+      function positionTooltipOutsideBox(box) {
+        tooltip.classList.remove("is-pinned-mobile");
+        var pad = 12;
+        var rect = tooltip.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var vh = window.innerHeight;
+
+        var fitsRight = box.right + pad + rect.width + 12 <= vw;
+        var fitsBelow = box.bottom + pad + rect.height + 12 <= vh;
+        var x, y;
+
+        if (fitsRight && fitsBelow) {
+          x = box.right + pad;
+          y = box.bottom + pad;
+        } else if (fitsBelow) {
+          x = Math.max(12, vw - rect.width - 12);
+          y = box.bottom + pad;
+        } else if (fitsRight) {
+          x = box.right + pad;
+          y = Math.max(12, vh - rect.height - 12);
+        } else {
+          x = box.left - rect.width - pad;
+          if (x < 12) x = Math.max(12, vw - rect.width - 12);
+          y = Math.max(12, vh - rect.height - 12);
+        }
+
+        tooltip.style.transform = "translate3d(" + Math.round(x) + "px, " + Math.round(y) + "px, 0)";
+      }
+
+      function positionTooltipNearGroup(key) {
+        var group = document.querySelector('.hit-group[data-item="' + key + '"]');
+        if (!group || window.innerWidth <= 780) {
+          tooltip.classList.add("is-pinned-mobile");
+          return;
+        }
+        var shapes = group.querySelectorAll(".hit-shape");
+        var targetBox = null;
+        if (shapes.length > 0) {
+          var vf = viewportFrame.getBoundingClientRect();
+          var vwSpan = vf.width || 1;
+          var vhSpan = vf.height || 1;
+          var bestScore = -Infinity;
+          shapes.forEach(function (s) {
+            var b = s.getBoundingClientRect();
+            if (b.width === 0 && b.height === 0) return;
+            var score = ((b.right - vf.left) / vwSpan) + ((b.bottom - vf.top) / vhSpan);
+            if (score > bestScore) {
+              bestScore = score;
+              targetBox = b;
+            }
+          });
+        }
+        if (!targetBox) {
+          targetBox = group.getBoundingClientRect();
+        }
+        positionTooltipOutsideBox(targetBox);
+      }
+
+      groups.forEach(function (group) {
+        var key = group.getAttribute("data-item");
+        var ownerSlide = Number(group.getAttribute("data-slide-owner"));
+
+        group.addEventListener("pointerenter", function (e) {
+          if (currentSlide !== ownerSlide) return;
+          setActiveState(key);
+          positionTooltipAt(e.clientX, e.clientY);
+        });
+
+        group.addEventListener("pointermove", function (e) {
+          if (currentSlide !== ownerSlide) return;
+          if (activeKey !== key) setActiveState(key);
+          positionTooltipAt(e.clientX, e.clientY);
+        });
+
+        group.addEventListener("pointerleave", function () {
+          setActiveState(null);
+        });
+
+        group.addEventListener("focus", function () {
+          if (currentSlide !== ownerSlide) return;
+          setActiveState(key);
+          positionTooltipNearGroup(key);
+        });
+
+        group.addEventListener("blur", function () {
+          setActiveState(null);
+        });
+
+        group.addEventListener("click", function (e) {
+          if (currentSlide !== ownerSlide) return;
+          setActiveState(key);
+          if (window.innerWidth <= 780) {
+            tooltip.classList.add("is-pinned-mobile");
+          } else {
+            positionTooltipAt(e.clientX, e.clientY);
+          }
+        });
+      });
+
+      pills.forEach(function (pill) {
+        var key = pill.getAttribute("data-pill");
+
+        pill.addEventListener("pointerenter", function () {
+          if (!ITEMS[key] || ITEMS[key].slide !== currentSlide) return;
+          setActiveState(key);
+          positionTooltipNearGroup(key);
+        });
+
+        pill.addEventListener("pointerleave", function () {
+          setActiveState(null);
+        });
+
+        pill.addEventListener("click", function () {
+          if (!ITEMS[key] || ITEMS[key].slide !== currentSlide) return;
+          if (activeKey === key && tooltip.classList.contains("is-visible")) {
+            setActiveState(null);
+          } else {
+            setActiveState(key);
+            positionTooltipNearGroup(key);
+          }
+        });
+      });
+
+      document.addEventListener("pointerdown", function (e) {
+        if (!viewportFrame.contains(e.target) && !e.target.closest(".equipment-bar")) {
+          setActiveState(null);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
